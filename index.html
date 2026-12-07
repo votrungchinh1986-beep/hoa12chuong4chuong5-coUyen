@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hóa học 12 (KNTT) – Chương 4 & 5 | GV Trần Anh Tú Uyên</title>
+  <style>
+    :root {
+      --teal-900: #115e59;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+      --coral-600: #ea580c;
+      --coral-500: #f97316;
+      --coral-100: #ffedd5;
+      --coral-50: #fff7ed;
+      --rose-500: #f43f5e;
+      --rose-100: #ffe4e6;
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --white: #ffffff;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--teal-50) 0%, #f8fafc 45%, var(--coral-50) 100%);
+      color: var(--slate-900);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* TOP HEADER */
+    .hero {
+      background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-600) 58%, var(--coral-500) 100%);
+      color: var(--white);
+      padding: 14px 20px;
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .hero-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-brand { display: flex; flex-direction: column; gap: 3px; }
+    .hero h1 { font-size: clamp(1.05rem, 2.1vw, 1.4rem); font-weight: 800; line-height: 1.25; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .pill-student { background: rgba(255, 237, 213, 0.96); color: #9a3412; border: none; cursor: pointer; }
+    .hero-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-icon {
+      background: rgba(255,255,255,0.2);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .btn-icon:hover { background: rgba(255,255,255,0.32); }
+    .mobile-menu-btn { display: none; }
+
+    /* LEFT SIDEBAR LAYOUT */
+    .app-shell {
+      max-width: 1340px;
+      margin: 18px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 274px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 90px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(20, 184, 166, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sidebar-section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: var(--slate-500);
+      padding: 0 6px;
+    }
+    .side-nav { display: flex; flex-direction: column; gap: 6px; }
+    .side-tab-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--slate-700);
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+    .side-tab-btn .left-lbl { display: flex; align-items: center; gap: 9px; }
+    .side-tab-btn:hover { background: var(--teal-50); color: var(--teal-700); }
+    .side-tab-btn.active {
+      background: linear-gradient(135deg, var(--teal-600), var(--teal-700));
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+    }
+    .tab-badge {
+      background: var(--coral-500);
+      color: #fff;
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .side-tab-btn.active .tab-badge { background: var(--white); color: var(--coral-600); }
+
+    .side-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--slate-200);
+    }
+    .mini-stat { background: var(--slate-100); border-radius: 12px; padding: 9px 8px; text-align: center; }
+    .mini-stat-val { font-size: 1.05rem; font-weight: 800; color: var(--teal-700); line-height: 1.2; }
+    .mini-stat-lbl { font-size: 0.72rem; color: var(--slate-500); font-weight: 600; margin-top: 2px; }
+
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .mobile-menu-btn { display: inline-flex; }
+      .sidebar { position: static; display: none; }
+      .sidebar.open-mobile { display: flex; }
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid rgba(20, 184, 166, 0.12);
+    }
+    .card-title {
+      font-size: 1.13rem;
+      font-weight: 800;
+      color: var(--teal-900);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .chip {
+      border: 1.5px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .chip:hover { border-color: var(--teal-500); color: var(--teal-700); }
+    .chip.active { background: var(--coral-500); border-color: var(--coral-500); color: var(--white); box-shadow: 0 3px 10px rgba(249, 115, 22, 0.25); }
+    .chip-teal.active { background: var(--teal-600); border-color: var(--teal-600); color: var(--white); box-shadow: 0 3px 10px rgba(13, 148, 136, 0.25); }
+
+    /* THEORY SUBTABS */
+    .theory-subtabs {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      background: var(--slate-100); padding: 6px; border-radius: 14px; margin-bottom: 14px;
+    }
+    .theory-subtab-btn {
+      flex: 1 1 130px; border: none; background: transparent; color: var(--slate-700);
+      font-weight: 700; font-size: 0.88rem; padding: 9px 12px; border-radius: 10px;
+      cursor: pointer; transition: 0.18s; text-align: center;
+    }
+    .theory-subtab-btn:hover { background: #fff; color: var(--teal-700); }
+    .theory-subtab-btn.active { background: var(--teal-600); color: #fff; box-shadow: 0 3px 10px rgba(13, 148, 136, 0.25); }
+    .theory-subpanel { display: none; animation: fadeIn 0.2s ease; }
+    .theory-subpanel.active { display: block; }
+
+    /* ACCORDION */
+    .acc-item { border: 1.5px solid var(--slate-200); border-radius: 14px; margin-bottom: 10px; overflow: hidden; background: var(--white); }
+    .acc-item.open { border-color: var(--teal-500); }
+    .acc-header {
+      width: 100%; background: var(--teal-50); border: none; padding: 13px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; font-weight: 800; font-size: 0.96rem; color: var(--teal-900); text-align: left;
+    }
+    .acc-item.warn-acc .acc-header { background: var(--coral-50); color: var(--coral-600); }
+    .acc-item.warn-acc.open { border-color: var(--coral-500); }
+    .acc-arrow { transition: transform 0.25s; font-size: 0.88rem; }
+    .acc-item.open .acc-arrow { transform: rotate(180deg); }
+    .acc-body { display: none; padding: 15px 16px; border-top: 1px solid var(--slate-200); background: var(--white); }
+    .acc-item.open .acc-body { display: block; animation: fadeIn 0.2s ease; }
+
+    .formula-box { background: var(--teal-50); border-left: 4px solid var(--teal-600); padding: 13px 15px; border-radius: 12px; }
+    .formula-box ul { padding-left: 18px; font-size: 0.95rem; }
+    .formula-box li { margin-bottom: 5px; }
+    .warn-box { background: var(--coral-50); border-left: 4px solid var(--coral-500); padding: 13px 15px; border-radius: 12px; }
+
+    .svg-wrap { background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 14px; padding: 12px; overflow-x: auto; text-align: center; }
+    .svg-wrap svg { max-width: 100%; height: auto; }
+    .tool-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 10px 0; }
+    .input-num, .select-op, .text-input {
+      padding: 9px 12px; border: 1.5px solid var(--slate-200); border-radius: 10px;
+      font-size: 0.93rem; font-weight: 600; outline: none; background: #fff;
+    }
+    .input-num:focus, .select-op:focus, .text-input:focus { border-color: var(--teal-500); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15); }
+
+    .btn {
+      border: none; padding: 10px 16px; border-radius: 11px; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--teal-600); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--teal-700); }
+    .btn-coral { background: var(--coral-500); color: #fff; }
+    .btn-coral:hover:not(:disabled) { background: var(--coral-600); }
+    .btn-outline { background: var(--white); color: var(--teal-700); border: 1.5px solid var(--teal-600); }
+    .btn-outline:hover:not(:disabled) { background: var(--teal-50); }
+    .btn-ghost { background: var(--slate-100); color: var(--slate-700); }
+    .btn-ghost:hover:not(:disabled) { background: var(--slate-200); }
+    .btn-sm { padding: 7px 12px; font-size: 0.83rem; border-radius: 9px; }
+
+    /* FLASHCARDS */
+    .fc-stage { perspective: 1000px; max-width: 560px; margin: 10px auto; }
+    .fc-card { width: 100%; min-height: 205px; position: relative; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; box-shadow: var(--shadow-sm); }
+    .fc-front { background: linear-gradient(135deg, var(--teal-50), #fff); border: 2px solid var(--teal-500); }
+    .fc-back { background: linear-gradient(135deg, var(--coral-50), #fff); border: 2px solid var(--coral-500); transform: rotateY(180deg); }
+    .fc-tag { font-size: 0.76rem; font-weight: 800; color: var(--teal-700); background: var(--teal-100); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+
+    /* RUNNER */
+    .runner-progress {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px; padding: 10px 14px; background: var(--slate-100); border-radius: 12px;
+    }
+    .dot-nav { display: flex; flex-wrap: wrap; gap: 5px; }
+    .dot-btn {
+      min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px;
+      border: 1.5px solid var(--slate-200); background: #fff;
+      font-weight: 800; font-size: 0.8rem; cursor: pointer; transition: 0.15s;
+    }
+    .dot-btn.current { border-color: var(--teal-600); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25); }
+    .dot-btn.ok { background: var(--green-100); border-color: var(--green-600); color: #166534; }
+    .dot-btn.bad { background: var(--rose-100); border-color: var(--rose-500); color: #9f1239; }
+
+    .q-card { background: #ffffff; border: 1.5px solid var(--slate-200); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+    .q-card.correct { border-color: var(--green-600); background: #f0fdf4; }
+    .q-card.wrong { border-color: var(--rose-500); background: #fff1f2; }
+    .q-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 0.8rem; font-weight: 700; }
+    .tag-lvl { padding: 3px 9px; border-radius: 999px; }
+    .lvl-cb { background: var(--teal-100); color: var(--teal-900); }
+    .lvl-kha { background: var(--amber-100); color: #92400e; }
+    .lvl-nc { background: var(--rose-100); color: #9f1239; }
+    .tag-topic { background: var(--slate-100); color: var(--slate-700); padding: 3px 9px; border-radius: 999px; }
+    .tag-dyn { background: #ede9fe; color: #5b21b6; padding: 3px 9px; border-radius: 999px; }
+
+    .q-text { font-size: 1.04rem; font-weight: 700; margin-bottom: 14px; color: var(--slate-900); }
+    .options-list { display: flex; flex-direction: column; gap: 9px; }
+    .opt-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px;
+      border: 1.5px solid var(--slate-200); border-radius: 11px; cursor: pointer;
+      background: var(--white); transition: 0.15s; text-align: left; font-size: 0.96rem;
+    }
+    .opt-item:hover:not(:disabled) { border-color: var(--teal-500); background: var(--teal-50); }
+    .opt-item.selected { border-color: var(--teal-600); background: var(--teal-100); font-weight: 700; }
+    .opt-item.opt-right { border-color: var(--green-600); background: var(--green-100); font-weight: 700; color: #166534; }
+    .opt-item.opt-wrong { border-color: var(--rose-500); background: var(--rose-100); color: #9f1239; }
+
+    /* TF HIGHLIGHT RED FOR WRONG */
+    .tf-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; padding: 10px 12px; border-bottom: 1px dashed var(--slate-200);
+      border-radius: 10px; margin-bottom: 6px; transition: 0.2s;
+    }
+    .tf-row-wrong {
+      background: #ffe4e6 !important;
+      border: 1.5px solid #f43f5e !important;
+      border-left: 5px solid #e11d48 !important;
+      color: #881337;
+    }
+    .tf-row-right { background: #f0fdf4 !important; border: 1px solid #86efac !important; color: #166534; }
+    .tf-status-badge { display: inline-block; font-size: 0.78rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+    .tf-badge-bad { background: #e11d48; color: #fff; }
+    .tf-badge-ok { background: #16a34a; color: #fff; }
+    .tf-btns { display: flex; gap: 6px; }
+    .tf-btn { padding: 6px 13px; border-radius: 8px; border: 1.5px solid var(--slate-200); background: #fff; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+    .tf-btn.active-t { background: var(--teal-600); color: #fff; border-color: var(--teal-600); }
+    .tf-btn.active-f { background: var(--coral-500); color: #fff; border-color: var(--coral-500); }
+
+    .instant-fb { margin-top: 14px; padding: 14px 16px; border-radius: 12px; font-size: 0.94rem; display: none; }
+    .instant-fb.show { display: block; animation: fadeIn 0.2s ease; }
+    .instant-fb.fb-ok { background: var(--green-100); border-left: 5px solid var(--green-600); color: #14532d; }
+    .instant-fb.fb-bad { background: var(--rose-100); border-left: 5px solid var(--rose-500); color: #881337; }
+    .runner-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+
+    /* AI BOX */
+    .ai-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #fff7ed 100%);
+      border: 2px solid var(--teal-500); border-radius: 16px; padding: 16px; margin-top: 14px; display: none;
+    }
+    .ai-box.show { display: block; }
+    .ai-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .ai-title { font-weight: 800; color: var(--teal-900); font-size: 1.02rem; }
+    .ai-body { font-size: 0.94rem; color: var(--slate-900); white-space: pre-line; }
+
+    /* EXAM BUILDER */
+    .exam-builder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .builder-box { background: #f8fafc; border: 1.5px solid var(--slate-200); border-radius: 14px; padding: 14px; }
+    .builder-box h4 { font-size: 0.92rem; color: var(--teal-900); margin-bottom: 10px; font-weight: 800; }
+    .lesson-check-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lesson-check-item {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px;
+      border: 1.5px solid var(--slate-200); background: #fff; cursor: pointer; font-weight: 700; font-size: 0.86rem; user-select: none;
+    }
+    .lesson-check-item.checked { background: var(--teal-100); border-color: var(--teal-600); color: var(--teal-900); }
+
+    .exam-grid { display: grid; grid-template-columns: 1fr 240px; gap: 16px; align-items: start; }
+    @media (max-width: 820px) { .exam-grid { grid-template-columns: 1fr; } }
+    .q-nav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .q-nav-btn { padding: 8px 0; border-radius: 8px; border: 1.5px solid var(--slate-200); background: #fff; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+    .q-nav-btn.done { background: var(--teal-100); border-color: var(--teal-600); color: var(--teal-900); }
+    .q-nav-btn.ok { background: var(--green-100); border-color: var(--green-600); color: #166534; }
+    .q-nav-btn.bad { background: var(--rose-100); border-color: var(--rose-500); color: #9f1239; }
+
+    /* MODAL & TOAST */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-backdrop.show { display: flex; }
+    .modal-box { background: #fff; border-radius: 20px; max-width: 520px; width: 100%; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 120; background: var(--slate-900); color: #fff; padding: 11px 16px; border-radius: 12px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transform: translateY(100px); opacity: 0; transition: 0.3s; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--slate-200); text-align: left; }
+    th { background: var(--teal-50); color: var(--teal-900); font-weight: 800; }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-brand">
+      <h1>Hóa học 12 (KNTT) – Chương 4: Polymer & Chương 5: Pin điện, Điện phân</h1>
+      <div class="badge-row">
+        <span class="pill">👩‍🏫 GV Trần Anh Tú Uyên – Trường THPT Số 2 Quang Trung</span>
+        <button type="button" class="pill pill-student" id="studentBadgeBtn" onclick="openProfileModal()">👤 Chưa nhập tên học sinh (Bấm để nhập)</button>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn-icon mobile-menu-btn" onclick="toggleMobileSidebar()">☰ Menu</button>
+      <button type="button" class="btn-icon" onclick="openSettings()">⚙️ Cài đặt AI & Sheets</button>
+    </div>
+  </div>
+</header>
+
+<div class="app-shell">
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar" id="leftSidebar">
+    <div class="sidebar-section-title">Danh mục học tập</div>
+    <nav class="side-nav" role="tablist">
+      <button type="button" class="side-tab-btn active" onclick="switchTab('theory', this)">
+        <span class="left-lbl">📚 1. Lý thuyết & SVG</span>
+      </button>
+      <button type="button" class="side-tab-btn" onclick="switchTab('practice', this)">
+        <span class="left-lbl">✍️ 2. Luyện tập (120+ câu)</span>
+      </button>
+      <button type="button" class="side-tab-btn" onclick="switchTab('mistakes', this)">
+        <span class="left-lbl">🔁 3. Luyện lại câu sai</span>
+        <span class="tab-badge" id="navMistakeBadge">0</span>
+      </button>
+      <button type="button" class="side-tab-btn" onclick="switchTab('exam', this)">
+        <span class="left-lbl">⏱️ 4. Tự sinh đề thi thử</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-section-title">Tiến độ của em</div>
+    <div class="side-stats">
+      <div class="mini-stat">
+        <div class="mini-stat-val" id="statDone">0 / 120</div>
+        <div class="mini-stat-lbl">Câu chuẩn đã đúng</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-val" id="statMistakes" style="color:var(--rose-500);">0</div>
+        <div class="mini-stat-lbl">Câu cần sửa</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-val" id="statExams" style="color:var(--coral-600);">0</div>
+        <div class="mini-stat-lbl">Đề đã luyện</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-val" id="statBest" style="color:var(--green-600);">—</div>
+        <div class="mini-stat-lbl">Điểm cao nhất</div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ==================== TAB 1: LÝ THUYẾT PHÂN CHIA THEO BÀI ==================== -->
+    <section id="tab-theory" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>📚 Lý thuyết trọng tâm từng bài (Chuẩn CT GDPT 2018 & IUPAC)</span>
+          <span class="pill" style="background:var(--coral-100);color:var(--coral-600);border:none;" id="theoryChapterBadge">Chương 4: Polymer</span>
+        </div>
+
+        <div class="chip-bar" id="theoryLessonChips"></div>
+
+        <div class="theory-subtabs">
+          <button type="button" class="theory-subtab-btn active" onclick="switchTheorySubTab('knowledge', this)">📖 Kiến thức & SVG</button>
+          <button type="button" class="theory-subtab-btn" onclick="switchTheorySubTab('tool', this)">🧪 Công cụ tính nhanh</button>
+          <button type="button" class="theory-subtab-btn" onclick="switchTheorySubTab('flashcard', this)">🃏 Flashcards bài này</button>
+          <button type="button" class="theory-subtab-btn" onclick="switchTheorySubTab('quickquiz', this)">⚡ Kiểm tra nhanh bài này</button>
+        </div>
+
+        <!-- Sub 1: Kiến thức & SVG -->
+        <div id="th-sub-knowledge" class="theory-subpanel active">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h3 style="color:var(--teal-900);font-size:1.05rem;" id="theoryLessonTitle">Bài 12</h3>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="expandAllTheorySubs(true)">Mở hết mục</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="expandAllTheorySubs(false)">Thu gọn hết</button>
+            </div>
+          </div>
+          <div id="theoryLessonContent"></div>
+        </div>
+
+        <!-- Sub 2: Công cụ tính nhanh Hóa 12 -->
+        <div id="th-sub-tool" class="theory-subpanel">
+          <div class="chip-bar" style="justify-content:center;">
+            <button type="button" class="chip chip-teal active" id="toolBtnPoly" onclick="switchChemTool('poly')">🧬 Tính hệ số polymer hóa (n)</button>
+            <button type="button" class="chip chip-teal" id="toolBtnPin" onclick="switchChemTool('pin')">🔋 Tính E°pin Galvani</button>
+            <button type="button" class="chip chip-teal" id="toolBtnElec" onclick="switchChemTool('elec')">⚡ Tính Điện phân (Faraday)</button>
+          </div>
+
+          <div id="chemToolPoly">
+            <div class="tool-controls">
+              <select id="polySelect" class="select-op">
+                <option value="28">Polyethylene – PE (M₀ = 28)</option>
+                <option value="42">Polypropylene – PP (M₀ = 42)</option>
+                <option value="62.5">Poly(vinyl chloride) – PVC (M₀ = 62,5)</option>
+                <option value="104">Polystyrene – PS (M₀ = 104)</option>
+                <option value="53">Tơ nitron / olon (M₀ = 53)</option>
+                <option value="68">Cao su thiên nhiên (M₀ = 68)</option>
+                <option value="162">Tinh bột / Cellulose (M₀ = 162)</option>
+              </select>
+              <input type="number" id="polyM" class="input-num" value="28000" min="28" step="100" style="width:140px;" placeholder="M polymer">
+              <button type="button" class="btn btn-coral btn-sm" onclick="calcPolymerTool()">✨ Tính n</button>
+            </div>
+            <div id="polyToolOut" class="formula-box"></div>
+          </div>
+
+          <div id="chemToolPin" style="display:none;">
+            <div class="tool-controls">
+              <label style="font-weight:700;font-size:0.88rem;">Điện cực 1:</label>
+              <select id="pinE1" class="select-op">
+                <option value="-2.36|Mg²⁺/Mg">Mg²⁺/Mg (−2,36 V)</option>
+                <option value="-0.76|Zn²⁺/Zn" selected>Zn²⁺/Zn (−0,76 V)</option>
+                <option value="-0.44|Fe²⁺/Fe">Fe²⁺/Fe (−0,44 V)</option>
+                <option value="-0.26|Ni²⁺/Ni">Ni²⁺/Ni (−0,26 V)</option>
+                <option value="0.34|Cu²⁺/Cu">Cu²⁺/Cu (+0,34 V)</option>
+                <option value="0.80|Ag⁺/Ag">Ag⁺/Ag (+0,80 V)</option>
+              </select>
+              <label style="font-weight:700;font-size:0.88rem;">Điện cực 2:</label>
+              <select id="pinE2" class="select-op">
+                <option value="-2.36|Mg²⁺/Mg">Mg²⁺/Mg (−2,36 V)</option>
+                <option value="-0.76|Zn²⁺/Zn">Zn²⁺/Zn (−0,76 V)</option>
+                <option value="-0.44|Fe²⁺/Fe">Fe²⁺/Fe (−0,44 V)</option>
+                <option value="-0.26|Ni²⁺/Ni">Ni²⁺/Ni (−0,26 V)</option>
+                <option value="0.34|Cu²⁺/Cu" selected>Cu²⁺/Cu (+0,34 V)</option>
+                <option value="0.80|Ag⁺/Ag">Ag⁺/Ag (+0,80 V)</option>
+              </select>
+              <button type="button" class="btn btn-coral btn-sm" onclick="calcPinTool()">🔋 Tính E°pin</button>
+            </div>
+            <div id="pinToolOut" class="formula-box"></div>
+          </div>
+
+          <div id="chemToolElec" style="display:none;">
+            <div class="tool-controls">
+              <select id="elecMetal" class="select-op">
+                <option value="64|2|Cu">Đồng – Cu (M = 64, n = 2)</option>
+                <option value="108|1|Ag">Bạc – Ag (M = 108, n = 1)</option>
+                <option value="27|3|Al">Nhôm – Al (M = 27, n = 3)</option>
+                <option value="23|1|Na">Natri – Na (M = 23, n = 1)</option>
+              </select>
+              <input type="number" id="elecI" class="input-num" value="5" min="0.1" step="0.5" style="width:95px;" placeholder="I (A)">
+              <span style="font-weight:700;">A</span>
+              <input type="number" id="elecT" class="input-num" value="1930" min="1" step="100" style="width:110px;" placeholder="t (giây)">
+              <span style="font-weight:700;">giây</span>
+              <button type="button" class="btn btn-coral btn-sm" onclick="calcElecTool()">⚡ Tính khối lượng</button>
+            </div>
+            <div id="elecToolOut" class="formula-box"></div>
+          </div>
+        </div>
+
+        <!-- Sub 3: Flashcards -->
+        <div id="th-sub-flashcard" class="theory-subpanel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <div class="chip-bar" style="margin-bottom:0;">
+              <button type="button" class="chip chip-teal active" id="fcScopeLessonBtn" onclick="setFlashcardScope('lesson')">Thẻ của bài đang học</button>
+              <button type="button" class="chip chip-teal" id="fcScopeAllBtn" onclick="setFlashcardScope('all')">Tất cả 16 thẻ (C4 & C5)</button>
+            </div>
+            <span style="font-size:0.84rem;color:var(--slate-500);font-weight:700;" id="fcCounter">Thẻ 1 / 4</span>
+          </div>
+          <div class="fc-stage">
+            <div class="fc-card" id="fcCard" onclick="flipFlashcard()">
+              <div class="fc-face fc-front">
+                <span class="fc-tag" id="fcTagFront">Bài 12</span>
+                <div id="fcFrontText" style="font-size:1.06rem;font-weight:700;"></div>
+                <div style="font-size:0.78rem;color:var(--slate-500);margin-top:12px;">(Bấm vào thẻ hoặc phím Space để lật)</div>
+              </div>
+              <div class="fc-face fc-back">
+                <span class="fc-tag" style="background:var(--coral-100);color:var(--coral-600);">Ghi nhớ nhanh</span>
+                <div id="fcBackText" style="font-size:1.02rem;font-weight:600;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="tool-controls">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="prevFlashcard()">⬅️ Trước</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="flipFlashcard()">🔄 Lật thẻ</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="shuffleFlashcards()">🔀 Trộn thẻ</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="nextFlashcard()">Sau ➡️</button>
+          </div>
+        </div>
+
+        <!-- Sub 4: Kiểm tra nhanh bài này -->
+        <div id="th-sub-quickquiz" class="theory-subpanel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <span style="font-size:0.9rem;color:var(--slate-500);" id="qqHeaderDesc">Kiểm tra nhanh 6 câu nền tảng của bài đang học:</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="initQuickQuiz()">🎲 Tạo bộ câu mới</button>
+          </div>
+          <div id="quickQuizRunner"></div>
+          <div id="quickQuizAiBox" class="ai-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LUYỆN TẬP (120 CÂU + SINH THÊM) ==================== -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>✍️ Kho luyện tập 120 câu (Mỗi dạng 5 câu tương tự + Sinh thêm vô hạn)</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="generateExtraPracticeBatch()">🎲 Sinh thêm 5 câu mới bài này</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetPracticeCurrent()">🔄 Làm lại bộ này</button>
+          </div>
+        </div>
+
+        <div style="font-size:0.82rem;font-weight:800;color:var(--slate-500);margin-bottom:6px;">1. CHỌN BÀI HỌC:</div>
+        <div class="chip-bar" id="practiceLessonChips"></div>
+
+        <div style="font-size:0.82rem;font-weight:800;color:var(--slate-500);margin-bottom:6px;">2. CHỌN DẠNG BÀI (MỖI DẠNG 5 CÂU TƯƠNG TỰ):</div>
+        <div class="chip-bar" id="practiceTopicChips"></div>
+
+        <div style="font-size:0.82rem;font-weight:800;color:var(--slate-500);margin-bottom:6px;">3. LỌC MỨC ĐỘ (ƯU TIÊN NỀN TẢNG – KHÁ):</div>
+        <div class="chip-bar" id="practiceLevelChips">
+          <button type="button" class="chip active" onclick="setPracticeLevel('all', this)">Tất cả mức độ</button>
+          <button type="button" class="chip" onclick="setPracticeLevel('Biết', this)">🟢 Biết (Nền tảng – Dễ lấy điểm)</button>
+          <button type="button" class="chip" onclick="setPracticeLevel('Hiểu', this)">🟡 Hiểu (Khá)</button>
+          <button type="button" class="chip" onclick="setPracticeLevel('Vận dụng', this)">🔴 Vận dụng (Dễ)</button>
+        </div>
+
+        <div id="practiceRunner"></div>
+        <div id="practiceAiBox" class="ai-box"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LUYỆN LẠI CÂU SAI ==================== -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>🔁 Sổ tay lỗi sai & Luyện lại từng câu</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="syncMistakesNow()">☁️ Đồng bộ Google Sheets</button>
+        </div>
+        <p style="font-size:0.9rem;color:var(--slate-500);margin-bottom:12px;">
+          Mọi câu em làm sai đều tự động lưu tại đây. Khi em làm lại đúng, câu đó sẽ chuyển sang <strong>Đã sửa đúng</strong> và cập nhật về bảng theo dõi của cô Uyên!
+        </p>
+        <div id="mistakeSummaryBanner"></div>
+        <div id="mistakeRunner"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TỰ SINH ĐỀ THI THỬ ==================== -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="card" id="examSetupCard">
+        <div class="card-title">
+          <span>⏱️ Tự sinh đề thi thử không trùng lặp (Theo 1 bài hoặc Kết hợp nhiều bài)</span>
+        </div>
+
+        <div class="exam-builder-grid">
+          <div class="builder-box">
+            <h4>1. Chọn phạm vi kiến thức</h4>
+            <div class="chip-bar" style="margin-bottom:10px;">
+              <button type="button" class="chip chip-teal active" id="modeSingleBtn" onclick="setExamScopeMode('single')">🎯 Tự sinh theo 1 bài</button>
+              <button type="button" class="chip chip-teal" id="modeComboBtn" onclick="setExamScopeMode('combo')">🧩 Kết hợp nhiều bài</button>
+            </div>
+            <div id="examSingleLessonWrap">
+              <div class="chip-bar" id="examSingleChips"></div>
+            </div>
+            <div id="examComboLessonWrap" style="display:none;">
+              <div class="lesson-check-grid" id="examComboChecks"></div>
+              <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="selectExamPreset('c4')">Chỉ Chương 4 (12–13)</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="selectExamPreset('c5')">Chỉ Chương 5 (15–16)</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="selectExamPreset('all')">Cả 2 Chương</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-box">
+            <h4>2. Cấu hình số câu & mức độ</h4>
+            <div style="margin-bottom:10px;">
+              <label style="font-size:0.83rem;font-weight:700;display:block;margin-bottom:4px;">Số lượng câu & thời gian:</label>
+              <select id="examCountSelect" class="select-op" style="width:100%;">
+                <option value="8|15">⚡ 8 câu – 15 phút (Luyện nhanh hàng ngày)</option>
+                <option value="12|30" selected>🎯 12 câu – 30 phút (Đề ôn tập chuẩn)</option>
+                <option value="16|45">🏆 16 câu – 45 phút (Đề kiểm tra 1 tiết)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.83rem;font-weight:700;display:block;margin-bottom:4px;">Mức độ bài tập:</label>
+              <select id="examDiffSelect" class="select-op" style="width:100%;">
+                <option value="balanced" selected>🟢 Nền tảng – Khá (70% Biết/Hiểu, 30% Vận dụng dễ)</option>
+                <option value="basic">📘 Thuần mức Biết (100% củng cố gốc cho HS yếu/TB)</option>
+                <option value="advanced">🔥 Khá – Vận dụng (30% Biết, 40% Hiểu, 30% Vận dụng)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;">
+          <span style="font-size:0.86rem;color:var(--slate-500);">✨ Tự động kết hợp kho 120 câu chuẩn + sinh câu tính toán mới không lặp lại.</span>
+          <button type="button" class="btn btn-coral" onclick="startCustomExam()">🚀 Sinh đề & Bắt đầu làm bài</button>
+        </div>
+      </div>
+
+      <div id="examActiveArea" style="display:none;">
+        <div class="exam-grid">
+          <div class="card">
+            <div class="card-title">
+              <span id="examTitleLabel">Đề thi thử</span>
+              <span class="pill" style="background:var(--coral-100);color:var(--coral-600);border:none;" id="examCodeBadge">Mã đề: —</span>
+            </div>
+            <div id="examQuestionsContainer"></div>
+            <div id="examAiBox" class="ai-box"></div>
+          </div>
+          <div class="card" style="position:sticky;top:90px;">
+            <div style="text-align:center;margin-bottom:8px;">
+              <div style="font-size:0.8rem;color:var(--slate-500);font-weight:700;">THỜI GIAN CÒN LẠI</div>
+              <div id="examTimer" style="font-size:1.85rem;font-weight:800;color:var(--coral-600);">30:00</div>
+            </div>
+            <div class="q-nav-grid" id="examNavGrid"></div>
+            <button type="button" class="btn btn-coral" style="width:100%;justify-content:center;margin-top:8px;" id="btnSubmitExam" onclick="submitExam()">📤 Nộp bài & Chấm điểm</button>
+            <button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;" onclick="exitExam()">⬅️ Chọn cấu hình khác</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📊 Lịch sử luyện đề trên máy này</span>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="clearExamHistory()">🗑️ Xóa lịch sử</button>
+        </div>
+        <div class="table-wrap" id="examHistoryBox"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL NHẬP HỌ TÊN & LỚP HỌC SINH -->
+<div class="modal-backdrop" id="profileModal">
+  <div class="modal-box">
+    <div class="card-title" style="margin-bottom:12px;">
+      <span>🎓 Thông tin học sinh (Để thống kê theo lớp)</span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeProfileModal()">✕</button>
+    </div>
+    <p style="font-size:0.88rem;color:var(--slate-500);margin-bottom:14px;">
+      Em nhập đúng <strong>Họ và tên</strong> và chọn <strong>Lớp</strong> để kết quả luyện tập & thi thử được ghi nhận chính xác trên bảng theo dõi của cô Trần Anh Tú Uyên nhé!
+    </p>
+    <div style="margin-bottom:12px;">
+      <label style="font-weight:700;font-size:0.9rem;display:block;margin-bottom:5px;">Họ và tên học sinh:</label>
+      <input type="text" id="inputStudentName" class="text-input" style="width:100%;" placeholder="Ví dụ: Nguyễn Văn An">
+    </div>
+    <div style="margin-bottom:12px;">
+      <label style="font-weight:700;font-size:0.9rem;display:block;margin-bottom:5px;">Chọn lớp:</label>
+      <select id="selectStudentClass" class="select-op" style="width:100%;" onchange="toggleCustomClassInput()">
+        <option value="12A1">12A1</option>
+        <option value="12A2">12A2</option>
+        <option value="12A3">12A3</option>
+        <option value="12A4">12A4</option>
+        <option value="12A5">12A5</option>
+        <option value="12A6" selected>12A6</option>
+        <option value="12A7">12A7</option>
+        <option value="12A8">12A8</option>
+        <option value="12A9">12A9</option>
+        <option value="12A10">12A10</option>
+        <option value="OTHER">Lớp khác (Tự nhập...)</option>
+      </select>
+    </div>
+    <div id="customClassWrap" style="display:none;margin-bottom:12px;">
+      <label style="font-weight:700;font-size:0.88rem;display:block;margin-bottom:5px;">Nhập tên lớp / nhóm của em:</label>
+      <input type="text" id="inputCustomClass" class="text-input" style="width:100%;" placeholder="Ví dụ: DT_N12 hoặc 12A11">
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn btn-coral" onclick="saveProfile()">✅ Bắt đầu học</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CÀI ĐẶT AI & GOOGLE SHEETS -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal-box">
+    <div class="card-title" style="margin-bottom:14px;">
+      <span>⚙️ Cài đặt Đồng bộ Google Sheets & Trợ lý AI</span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeSettings()">✕</button>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label style="font-weight:700;font-size:0.9rem;display:block;margin-bottom:6px;">🔗 URL Web App Google Apps Script (từ file Code.gs)</label>
+      <input type="text" id="inputScriptUrl" class="text-input" style="width:100%;" placeholder="https://script.google.com/macros/s/.../exec">
+      <p style="font-size:0.8rem;color:var(--slate-500);margin-top:4px;">Dán URL Web App sau khi triển khai Code.gs để tự động thống kê theo lớp về Google Sheets.</p>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label style="font-weight:700;font-size:0.9rem;display:block;margin-bottom:6px;">🤖 Gemini API Key (Tùy chọn – Cách A)</label>
+      <input type="password" id="inputGeminiKey" class="text-input" style="width:100%;" placeholder="Dán AIza... nếu muốn AI viết nhận xét chuyên sâu">
+      <p style="font-size:0.8rem;color:var(--slate-500);margin-top:4px;">Để trống vẫn chạy phân tích lỗi sai & lời động viên 100% offline.</p>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="testSyncConnection()">📡 Thử đồng bộ</button>
+      <button type="button" class="btn btn-primary" onclick="saveSettings()">💾 Lưu cài đặt</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================================
+ * CẤU HÌNH KHÓA HỌC & LƯU TRỮ (SCOPE RIÊNG CHỐNG XUNG ĐỘT GITHUB PAGES)
+ * ============================================================================ */
+const COURSE_ID = 'hoa12_kntt_c4_c5_quangtrung';
+const STORAGE_KEY = 'eduapp_' + COURSE_ID + '_v1';
+const DEFAULT_APPS_SCRIPT_URL = ''; // Cô dán URL Web App vào đây (hoặc dán trong nút Cài đặt)
+const COURSE_TITLE = 'Hóa 12 KNTT – Chương 4: Polymer & Chương 5: Pin điện, Điện phân';
+
+let appState = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        studentName: p.studentName || '',
+        className: p.className || '12A6',
+        scriptUrl: p.scriptUrl || DEFAULT_APPS_SCRIPT_URL,
+        geminiKey: p.geminiKey || '',
+        doneIds: p.doneIds || {},
+        mistakes: p.mistakes || {},
+        examHistory: p.examHistory || [],
+        seenSigs: p.seenSigs || []
+      };
+    }
+  } catch (e) {}
+  return { studentName: '', className: '12A6', scriptUrl: DEFAULT_APPS_SCRIPT_URL, geminiKey: '', doneIds: {}, mistakes: {}, examHistory: [], seenSigs: [] };
+}
+
+function saveState() {
+  if (appState.seenSigs && appState.seenSigs.length > 400) appState.seenSigs = appState.seenSigs.slice(-300);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+  updateDashboardStats();
+  updateStudentBadge();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function normalizeAnswer(str) {
+  return String(str || '').trim().replace(/\s+/g, '').replace(/,/g, '.').replace(/−/g, '-').toLowerCase();
+}
+
+/* ============================================================================
+ * LÝ THUYẾT 4 BÀI (BÀI 12, 13, 15, 16) + SVG MINH HỌA + 16 FLASHCARDS
+ * ============================================================================ */
+const LESSONS = [
+  {
+    id: 'b12', short: 'Bài 12', chapter: 'Chương 4: Polymer',
+    title: 'Bài 12: Đại cương về polymer',
+    blocks: [
+      { h: '1. Khái niệm, mắt xích & Danh pháp IUPAC', items: [
+        'Polymer là hợp chất có phân tử khối rất lớn do nhiều đơn vị nhỏ (<strong>mắt xích</strong>) liên kết với nhau tạo nên.',
+        'Danh pháp: <strong>poly + tên monomer</strong> (thêm ngoặc nếu tên monomer gồm 2 từ trở lên). VD: polyethylene (PE), poly(vinyl chloride) (PVC), polystyrene (PS).',
+        'Hệ số polymer hóa: <strong>n = M(polymer) / M(1 mắt xích)</strong>.'
+      ]},
+      { h: '2. Tính chất vật lí & Phân loại cấu trúc', items: [
+        'Hầu hết là chất rắn, không bay hơi, <strong>không có nhiệt độ nóng chảy xác định</strong>, không tan trong nước.',
+        '<strong>Mạch không phân nhánh:</strong> PE, PP, PVC, amylose, cellulose.',
+        '<strong>Mạch phân nhánh:</strong> Amylopectin, glycogen.',
+        '<strong>Mạch mạng không gian:</strong> Cao su lưu hóa, nhựa bakelite (nhiệt rắn, không tái chế nóng chảy được).'
+      ]},
+      { h: '3. Phản ứng hóa học & Phương pháp tổng hợp', items: [
+        '<strong>Phản ứng cắt mạch:</strong> Thủy phân tinh bột, cellulose, protein, nylon-6,6.',
+        '<strong>Phản ứng tăng mạch:</strong> Lưu hóa cao su (tạo cầu nối –S–S–).',
+        '<strong>Trùng hợp:</strong> Monomer có liên kết bội (C=C) hoặc vòng kém bền (PE, PP, PVC, PS, PMMA, cao su buna).',
+        '<strong>Trùng ngưng:</strong> Monomer có ít nhất 2 nhóm chức phản ứng, giải phóng phân tử nhỏ (thường là H₂O): nylon-6,6, PET.'
+      ]}
+    ],
+    warning: 'Rất hay nhầm: Polymer KHÔNG có nhiệt độ nóng chảy xác định; và PVC được điều chế bằng TRÙNG HỢP (không phải trùng ngưng)!',
+    svg: `<svg viewBox="0 0 620 125" width="620" height="125"><rect x="0" y="0" width="620" height="125" rx="12" fill="#f0fdfa"/><rect x="18" y="20" width="182" height="86" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text x="109" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">MẠCH KHÔNG NHÁNH</text><line x1="36" y1="70" x2="182" y2="70" stroke="#0f766e" stroke-width="4" stroke-dasharray="14,4"/><text x="109" y="95" text-anchor="middle" font-size="11" fill="#334155">PE, PVC, Cellulose</text><rect x="218" y="20" width="182" height="86" rx="12" fill="#ffedd5" stroke="#f97316" stroke-width="2"/><text x="309" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">MẠCH PHÂN NHÁNH</text><line x1="236" y1="72" x2="382" y2="72" stroke="#ea580c" stroke-width="4"/><line x1="275" y1="72" x2="295" y2="54" stroke="#ea580c" stroke-width="3"/><line x1="330" y1="72" x2="352" y2="54" stroke="#ea580c" stroke-width="3"/><text x="309" y="95" text-anchor="middle" font-size="11" fill="#334155">Amylopectin, Glycogen</text><rect x="418" y="20" width="184" height="86" rx="12" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2"/><text x="510" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">MẠNG KHÔNG GIAN</text><line x1="438" y1="60" x2="582" y2="60" stroke="#e11d48" stroke-width="3"/><line x1="438" y1="78" x2="582" y2="78" stroke="#e11d48" stroke-width="3"/><line x1="470" y1="60" x2="470" y2="78" stroke="#e11d48" stroke-width="3"/><line x1="515" y1="60" x2="515" y2="78" stroke="#e11d48" stroke-width="3"/><line x1="555" y1="60" x2="555" y2="78" stroke="#e11d48" stroke-width="3"/><text x="510" y="96" text-anchor="middle" font-size="11" fill="#334155">Cao su lưu hóa, Bakelite</text></svg>`
+  },
+  {
+    id: 'b13', short: 'Bài 13', chapter: 'Chương 4: Polymer',
+    title: 'Bài 13: Vật liệu polymer',
+    blocks: [
+      { h: '1. Chất dẻo & Vật liệu composite', items: [
+        'Chất dẻo phổ biến: <strong>PE</strong> (túi nylon, màng bọc), <strong>PP</strong> (hộp nhựa, sợi), <strong>PVC</strong> (ống nước, vỏ dây điện), <strong>PS</strong> (hộp xốp), <strong>PMMA</strong> (thủy tinh hữu cơ).',
+        '<strong>Vật liệu composite</strong> = Vật liệu nền (polymer) + Vật liệu cốt (sợi thủy tinh, sợi carbon, bột gỗ) → nhẹ, bền hơn vật liệu đơn lẻ.'
+      ]},
+      { h: '2. Phân loại Tơ', items: [
+        '<strong>Tơ thiên nhiên:</strong> Bông, đay (cellulose); tơ tằm, len (protein – kém bền trong kiềm).',
+        '<strong>Tơ bán tổng hợp (nhân tạo):</strong> Tơ visco, tơ cellulose acetate (chế biến từ cellulose).',
+        '<strong>Tơ tổng hợp:</strong> Tơ nylon-6,6 (trùng ngưng), tơ capron, tơ nitron/olon (trùng hợp acrylonitrile CH₂=CH–CN).'
+      ]},
+      { h: '3. Cao su & Keo dán tổng hợp', items: [
+        '<strong>Cao su thiên nhiên:</strong> Polyisoprene (mắt xích C₅H₈, M₀ = 68).',
+        '<strong>Cao su tổng hợp:</strong> Cao su buna (buta-1,3-diene), <strong>buna-S</strong> (buta-1,3-diene + styrene), <strong>buna-N</strong> (buta-1,3-diene + acrylonitrile, chống dầu tốt).',
+        '<strong>Keo dán:</strong> Nhựa vá săm (cao su trong dung môi hữu cơ), keo epoxy (2 thành phần), keo poly(urea-formaldehyde) (dán gỗ).'
+      ]}
+    ],
+    warning: 'Cảnh giác 2 bẫy thi cực phổ biến: (1) Chữ S trong Cao su buna-S là STYRENE (không phải lưu huỳnh S); (2) Tơ visco là tơ BÁN TỔNG HỢP (không phải tơ tổng hợp)!',
+    svg: `<svg viewBox="0 0 620 115" width="620" height="115"><rect x="0" y="0" width="620" height="115" rx="12" fill="#fff7ed"/><rect x="16" y="18" width="138" height="78" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text x="85" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#115e59">CHẤT DẺO</text><text x="85" y="64" text-anchor="middle" font-size="11" fill="#0f172a">PE, PP, PVC</text><text x="85" y="82" text-anchor="middle" font-size="11" fill="#0f172a">PS, PMMA</text><rect x="166" y="18" width="138" height="78" rx="12" fill="#ffedd5" stroke="#f97316" stroke-width="2"/><text x="235" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">TƠ</text><text x="235" y="64" text-anchor="middle" font-size="11" fill="#0f172a">Tằm, Visco</text><text x="235" y="82" text-anchor="middle" font-size="11" fill="#0f172a">Nylon-6,6, Nitron</text><rect x="316" y="18" width="138" height="78" rx="12" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2"/><text x="385" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#9f1239">CAO SU</text><text x="385" y="64" text-anchor="middle" font-size="11" fill="#0f172a">Thiên nhiên (C₅H₈)</text><text x="385" y="82" text-anchor="middle" font-size="11" fill="#0f172a">Buna, Buna-S, N</text><rect x="466" y="18" width="138" height="78" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="535" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">COMPOSITE & KEO</text><text x="535" y="64" text-anchor="middle" font-size="11" fill="#0f172a">Nền + Cốt sợi</text><text x="535" y="82" text-anchor="middle" font-size="11" fill="#0f172a">Epoxy, Vá săm</text></svg>`
+  },
+  {
+    id: 'b15', short: 'Bài 15', chapter: 'Chương 5: Pin điện & Điện phân',
+    title: 'Bài 15: Thế điện cực và nguồn điện hoá học',
+    blocks: [
+      { h: '1. Cặp oxi hóa – khử & Thế điện cực chuẩn (E°)', items: [
+        'Kí hiệu: <strong>Oxh/Kh</strong> (VD: Cu²⁺/Cu, Zn²⁺/Zn, Ag⁺/Ag). Quy ước <strong>E°(2H⁺/H₂) = 0,00 V</strong> (điều kiện chuẩn: 1 M, 1 bar, 25 °C).',
+        '<strong>E° càng nhỏ (càng âm)</strong> → Tính khử của kim loại M càng mạnh, tính oxi hóa của Mⁿ⁺ càng yếu.',
+        '<strong>E° càng lớn (càng dương)</strong> → Tính oxi hóa của Mⁿ⁺ càng mạnh (VD: Ag⁺ > Cu²⁺ > H⁺ > Fe²⁺ > Zn²⁺).'
+      ]},
+      { h: '2. Pin Galvani (Hóa năng → Điện năng)', items: [
+        '<strong>Cực âm (Anode):</strong> Kim loại có E° nhỏ hơn → xảy ra quá trình <strong>OXI HÓA</strong> (tan ra, giảm khối lượng).',
+        '<strong>Cực dương (Cathode):</strong> Kim loại có E° lớn hơn → xảy ra quá trình <strong>KHỬ</strong> (kim loại bám lên, tăng khối lượng).',
+        'Mạch ngoài: Electron chạy từ <strong>Anode (−) → Cathode (+)</strong>. Cầu muối đóng kín mạch và trung hòa điện tích.',
+        'Sức điện động chuẩn: <strong>E°pin = E°cathode − E°anode</strong> (luôn > 0).'
+      ]},
+      { h: '3. Một số nguồn điện thực tế', items: [
+        '<strong>Pin sạc (thứ cấp):</strong> Acquy chì, pin Lithium-ion (điện thoại, xe điện).',
+        '<strong>Pin nhiên liệu H₂–O₂:</strong> Sản phẩm là H₂O, thân thiện môi trường.',
+        '<strong>Pin Mặt Trời:</strong> Chuyển trực tiếp quang năng → điện năng.'
+      ]}
+    ],
+    warning: 'Lỗi hay sai khi tính E°pin: Luôn lấy E° lớn TRỪ E° nhỏ! Đặc biệt khi có số âm: E°pin(Zn–Cu) = 0,34 − (−0,76) = +1,10 V (nhớ trừ số âm thành CỘNG).',
+    svg: `<svg viewBox="0 0 620 140" width="620" height="140"><rect x="0" y="0" width="620" height="140" rx="12" fill="#f0fdfa"/><rect x="60" y="55" width="140" height="72" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><rect x="420" y="55" width="140" height="72" rx="8" fill="#ffedd5" stroke="#f97316" stroke-width="2"/><rect x="115" y="38" width="24" height="65" rx="3" fill="#64748b"/><text x="127" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#115e59">Anode (−) Zn</text><rect x="480" y="38" width="24" height="65" rx="3" fill="#ea580c"/><text x="492" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">Cathode (+) Cu</text><path d="M 127 38 L 127 18 L 492 18 L 492 38" fill="none" stroke="#0f766e" stroke-width="2.5"/><circle cx="310" cy="18" r="13" fill="#fff" stroke="#0f766e" stroke-width="2"/><text x="310" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">V</text><text x="215" y="13" text-anchor="middle" font-size="11" font-weight="800" fill="#e11d48">e⁻ chạy sang phải →</text><path d="M 175 82 L 175 50 L 445 50 L 445 82" fill="none" stroke="#0284c7" stroke-width="10" stroke-linecap="round" opacity="0.45"/><text x="310" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">Cầu muối (KCl)</text><text x="310" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">E°pin = 0,34 − (−0,76) = 1,10 V</text></svg>`
+  },
+  {
+    id: 'b16', short: 'Bài 16', chapter: 'Chương 5: Pin điện & Điện phân',
+    title: 'Bài 16: Điện phân',
+    blocks: [
+      { h: '1. Nguyên tắc điện phân (Điện năng → Hóa năng)', items: [
+        '<strong>Cathode (−):</strong> Cation đi về và xảy ra quá trình <strong>KHỬ</strong> (nhận e). Cation có E° lớn hơn bị khử trước (Ag⁺ > Cu²⁺ > H⁺ > H₂O). Các ion Na⁺, K⁺, Ca²⁺, Mg²⁺, Al³⁺ KHÔNG bị khử trong nước.',
+        '<strong>Anode (+):</strong> Anion đi về và xảy ra quá trình <strong>OXI HÓA</strong> (nhường e). Thứ tự: Cl⁻, Br⁻, I⁻ bị oxi hóa trước H₂O; còn SO₄²⁻, NO₃⁻ KHÔNG bị oxi hóa (H₂O bị oxi hóa tạo O₂ + H⁺).'
+      ]},
+      { h: '2. Ứng dụng quan trọng của điện phân', items: [
+        '<strong>Sản xuất nhôm (Al):</strong> Điện phân nóng chảy Al₂O₃ có <strong>cryolite (Na₃AlF₆)</strong> hạ t° nóng chảy xuống ~950 °C.',
+        '<strong>Tinh luyện đồng (Cu):</strong> Anode là đồng thô (tan dần), Cathode là đồng tinh khiết.',
+        '<strong>Mạ điện:</strong> Vật cần mạ mắc làm <strong>Cathode (−)</strong>, kim loại mạ làm Anode (+).',
+        '<strong>Sản xuất NaOH, Cl₂, H₂:</strong> Điện phân dd NaCl có màng ngăn (không màng ngăn tạo nước Javel).'
+      ]},
+      { h: '3. Công thức tính toán Faraday', items: [
+        'Số mol electron trao đổi: <strong>n(e) = (I × t) / 96 500</strong> (I: Ampe, t: giây).',
+        'Khối lượng kim loại ở cathode: <strong>m = (M / n) × n(e)</strong> (với n là số electron nhận, VD: Cu nhận 2e, Ag nhận 1e, Al nhận 3e).'
+      ]}
+    ],
+    warning: 'Phân biệt dấu cực Pin và Điện phân: Dù dấu cực ngược nhau, nhưng ANODE luôn xảy ra OXI HÓA và CATHODE luôn xảy ra KHỬ! Và khi điện phân dd NaCl KHÔNG bao giờ thu được kim loại Na.',
+    svg: `<svg viewBox="0 0 620 135" width="620" height="135"><rect x="0" y="0" width="620" height="135" rx="12" fill="#fff7ed"/><rect x="130" y="45" width="360" height="78" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><rect x="190" y="30" width="22" height="70" rx="3" fill="#0f766e"/><text x="201" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#115e59">Cathode (−) • KHỬ</text><rect x="408" y="30" width="22" height="70" rx="3" fill="#ea580c"/><text x="419" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">Anode (+) • OXI HÓA</text><path d="M 201 30 L 201 14 L 275 14" fill="none" stroke="#0f766e" stroke-width="2.5"/><path d="M 419 30 L 419 14 L 345 14" fill="none" stroke="#ea580c" stroke-width="2.5"/><rect x="275" y="4" width="70" height="20" rx="6" fill="#0f172a"/><text x="310" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">NGUỒN 1 CHIỀU</text><text x="310" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">Cation (+) → Cathode (−)</text><text x="310" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">Anion (−) → Anode (+)</text></svg>`
+  }
+];
+
+let FLASHCARDS = [
+  { tag: 'Bài 12', q: 'Polymer có nhiệt độ nóng chảy xác định không?', a: 'KHÔNG. Polymer là hỗn hợp các phân tử có hệ số n khác nhau nên nóng chảy trong một khoảng nhiệt độ rộng.' },
+  { tag: 'Bài 12', q: 'Phân biệt nhanh Trùng hợp và Trùng ngưng?', a: 'Trùng hợp: monomer có liên kết bội (C=C), không sinh sản phẩm phụ. Trùng ngưng: monomer ≥ 2 nhóm chức, có giải phóng phân tử nhỏ (thường là H₂O).' },
+  { tag: 'Bài 12', q: 'Kể tên 2 polymer có cấu trúc mạch mạng không gian?', a: 'Cao su lưu hóa và nhựa bakelite (có tính nhiệt rắn, không nóng chảy lại được).' },
+  { tag: 'Bài 12', q: 'Phân tử khối 1 mắt xích của PE, PP, PVC, PS lần lượt là bao nhiêu?', a: 'PE = 28; PP = 42; PVC = 62,5; PS = 104.' },
+  { tag: 'Bài 13', q: 'Thủy tinh hữu cơ (plexiglass) là polymer nào?', a: 'Poly(methyl methacrylate) – viết tắt là PMMA (điều chế bằng phản ứng trùng hợp).' },
+  { tag: 'Bài 13', q: 'Tơ visco và tơ cellulose acetate thuộc loại tơ gì?', a: 'Tơ BÁN TỔNG HỢP (nhân tạo) – chế biến hóa học từ cellulose thiên nhiên.' },
+  { tag: 'Bài 13', q: 'Chữ "S" trong cao su buna-S là viết tắt của chất nào?', a: 'STYRENE (C₆H₅–CH=CH₂) – KHÔNG phải lưu huỳnh!' },
+  { tag: 'Bài 13', q: 'Monomer tạo nên tơ nitron (olon) và cao su buna-N có chung chất nào?', a: 'Acrylonitrile (CH₂=CH–CN) – có chứa nguyên tố nitrogen (N).' },
+  { tag: 'Bài 15', q: 'Thế điện cực chuẩn E°(2H⁺/H₂) được quy ước bằng bao nhiêu?', a: 'Bằng 0,00 V (tại điều kiện chuẩn: 1 M, 1 bar, 25 °C).' },
+  { tag: 'Bài 15', q: 'Trong pin Galvani, cực âm (Anode) xảy ra quá trình gì? Electron chạy theo chiều nào?', a: 'Anode (−) xảy ra quá trình OXI HÓA (nhường e). Mạch ngoài: electron chạy từ Anode (−) sang Cathode (+).' },
+  { tag: 'Bài 15', q: 'Công thức tính sức điện động chuẩn của pin Galvani?', a: 'E°pin = E°cathode − E°anode (luôn lấy E° lớn trừ E° nhỏ để ra số dương).' },
+  { tag: 'Bài 15', q: 'Pin nhiên liệu hydrogen–oxygen tạo ra sản phẩm nào?', a: 'Tạo ra nước (H₂O): 2H₂ + O₂ → 2H₂O, không gây ô nhiễm môi trường.' },
+  { tag: 'Bài 16', q: 'Quy tắc bất biến về Anode và Cathode cho cả Pin và Điện phân?', a: 'ANODE luôn xảy ra quá trình OXI HÓA; CATHODE luôn xảy ra quá trình KHỬ.' },
+  { tag: 'Bài 16', q: 'Điện phân dung dịch NaCl có màng ngăn thu được những sản phẩm nào?', a: 'Dung dịch NaOH, khí H₂ (ở cathode) và khí Cl₂ (ở anode). KHÔNG thu được kim loại Na!' },
+  { tag: 'Bài 16', q: 'Trong mạ điện, vật cần mạ được mắc vào cực nào?', a: 'Mắc vào CATHODE (cực âm) để cation kim loại nhận e và bám đều lên vật.' },
+  { tag: 'Bài 16', q: 'Công thức Faraday tính số mol electron trao đổi khi điện phân?', a: 'n(e) = (I × t) / 96 500 (I: Ampe, t: giây).' }
+];
+
+/* ============================================================================
+ * KHO 120 CÂU HỎI CHUẨN CT GDPT 2018 & IUPAC
+ * ============================================================================ */
+const PRACTICE_BANK = [{"id": "b12_1_1", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 1: Khái niệm & Danh pháp polymer", "level": "Biết", "type": "mcq", "q": "Polymer là những hợp chất có phân tử khối rất lớn do nhiều đơn vị nhỏ liên kết với nhau tạo nên. Các đơn vị nhỏ lặp đi lặp lại trong mạch polymer gọi là:", "opts": ["Monomer.", "Mắt xích.", "Hệ số polymer hóa.", "Phân tử nhỏ."], "ans": 1, "exp": "Đơn vị nhỏ lặp đi lặp lại trong mạch polymer gọi là mắt xích (còn phân tử ban đầu tạo nên polymer gọi là monomer)."}, {"id": "b12_1_2", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 1: Khái niệm & Danh pháp polymer", "level": "Biết", "type": "mcq", "q": "Theo danh pháp IUPAC, polymer có công thức (–CH₂–CH₂–)ₙ có tên gọi là:", "opts": ["Polyethylene.", "Polypropylene.", "Polystyrene.", "Poly(vinyl chloride)."], "ans": 0, "exp": "Monomer là ethylene (CH₂=CH₂) nên polymer là polyethylene (PE)."}, {"id": "b12_1_3", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 1: Khái niệm & Danh pháp polymer", "level": "Biết", "type": "mcq", "q": "Monomer dùng để tổng hợp poly(vinyl chloride) (PVC) là:", "opts": ["CH₂=CH₂.", "CH₂=CH–Cl.", "CH₂=CH–CH₃.", "C₆H₅–CH=CH₂."], "ans": 1, "exp": "PVC được tổng hợp từ vinyl chloride (CH₂=CH–Cl)."}, {"id": "b12_1_4", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 1: Khái niệm & Danh pháp polymer", "level": "Biết", "type": "mcq", "q": "Tên gọi của polymer có công thức (–CH₂–CH(C₆H₅)–)ₙ là:", "opts": ["Polypropylene.", "Polybutadiene.", "Polystyrene.", "Poly(methyl methacrylate)."], "ans": 2, "exp": "Monomer là styrene (C₆H₅–CH=CH₂) nên polymer là polystyrene (PS)."}, {"id": "b12_1_5", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 1: Khái niệm & Danh pháp polymer", "level": "Biết", "type": "mcq", "q": "Trong công thức của polyethylene (–CH₂–CH₂–)ₙ, đại lượng n được gọi là:", "opts": ["Số nguyên tử carbon.", "Hệ số polymer hóa (độ polymer hóa).", "Phân tử khối của polymer.", "Số liên kết đôi."], "ans": 1, "exp": "n là hệ số polymer hóa (hay độ polymer hóa), biểu thị số mắt xích trong một mạch polymer."}, {"id": "b12_2_1", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 2: Tính chất vật lí & Phân loại", "level": "Biết", "type": "mcq", "q": "Tính chất vật lí chung của hầu hết các polymer là:", "opts": ["Chất rắn, không bay hơi, không có nhiệt độ nóng chảy xác định.", "Chất lỏng, dễ bay hơi, tan tốt trong nước.", "Chất khí, có nhiệt độ nóng chảy cố định.", "Chất rắn, dễ tan trong nước lạnh."], "ans": 0, "exp": "Hầu hết polymer là chất rắn, không bay hơi, nóng chảy trong một khoảng nhiệt độ rộng (không có nhiệt độ nóng chảy xác định)."}, {"id": "b12_2_2", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 2: Tính chất vật lí & Phân loại", "level": "Biết", "type": "mcq", "q": "Polymer nào sau đây có cấu trúc mạch phân nhánh?", "opts": ["Amylopectin (trong tinh bột).", "Polyethylene (PE).", "Cao su lưu hóa.", "Nhựa bakelite."], "ans": 0, "exp": "Amylopectin và glycogen có cấu trúc mạch phân nhánh; PE là mạch không phân nhánh; cao su lưu hóa và bakelite là mạch mạng không gian."}, {"id": "b12_2_3", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 2: Tính chất vật lí & Phân loại", "level": "Biết", "type": "mcq", "q": "Polymer nào sau đây có cấu trúc mạch mạng không gian?", "opts": ["Cellulose.", "Amylose.", "Cao su lưu hóa.", "Poly(vinyl chloride)."], "ans": 2, "exp": "Cao su lưu hóa (và nhựa bakelite) có các cầu nối liên kết các mạch lại thành mạng không gian."}, {"id": "b12_2_4", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 2: Tính chất vật lí & Phân loại", "level": "Biết", "type": "mcq", "q": "Polymer nào sau đây thuộc loại polymer thiên nhiên?", "opts": ["Polyethylene.", "Cellulose.", "Nylon-6,6.", "Polystyrene."], "ans": 1, "exp": "Cellulose, tinh bột, tơ tằm, cao su thiên nhiên là các polymer thiên nhiên."}, {"id": "b12_2_5", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 2: Tính chất vật lí & Phân loại", "level": "Biết", "type": "mcq", "q": "Chất nào sau đây có tính dẻo (nhiệt dẻo), có thể tái chế nhiều lần?", "opts": ["Polyethylene (PE).", "Nhựa bakelite.", "Cao su lưu hóa.", "Tơ tằm."], "ans": 0, "exp": "PE, PP, PVC, PS là các polymer nhiệt dẻo, chảy mềm khi đun nóng và đóng rắn khi để nguội."}, {"id": "b12_3_1", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 3: Phản ứng trùng hợp, trùng ngưng & hóa tính", "level": "Biết", "type": "mcq", "q": "Điều kiện cần về cấu tạo của monomer để tham gia phản ứng trùng hợp là trong phân tử phải có:", "opts": ["Liên kết bội (như C=C) hoặc vòng kém bền.", "Ít nhất hai nhóm chức có khả năng phản ứng.", "Nhóm –OH và nhóm –COOH.", "Vòng benzene."], "ans": 0, "exp": "Monomer trùng hợp cần có liên kết bội (C=C) hoặc vòng kém bền (như caprolactam)."}, {"id": "b12_3_2", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 3: Phản ứng trùng hợp, trùng ngưng & hóa tính", "level": "Biết", "type": "mcq", "q": "Polymer nào sau đây được điều chế bằng phản ứng trùng hợp?", "opts": ["Polypropylene (PP).", "Nylon-6,6.", "Poly(ethylene terephthalate) (PET).", "Tinh bột."], "ans": 0, "exp": "PP được điều chế bằng phản ứng trùng hợp propylene (CH₂=CH–CH₃)."}, {"id": "b12_3_3", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 3: Phản ứng trùng hợp, trùng ngưng & hóa tính", "level": "Biết", "type": "mcq", "q": "Polymer nào sau đây được điều chế bằng phản ứng trùng ngưng?", "opts": ["Polyethylene (PE).", "Polystyrene (PS).", "Nylon-6,6.", "Poly(vinyl chloride) (PVC)."], "ans": 2, "exp": "Nylon-6,6 được trùng ngưng từ hexamethylenediamine và adipic acid (giải phóng phân tử H₂O)."}, {"id": "b12_3_4", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 3: Phản ứng trùng hợp, trùng ngưng & hóa tính", "level": "Biết", "type": "mcq", "q": "Phản ứng hóa học nào sau đây là phản ứng cắt mạch polymer?", "opts": ["Thủy phân tinh bột trong môi trường acid tạo glucose.", "Lưu hóa cao su thiên nhiên.", "Trùng hợp ethylene tạo PE.", "Tác dụng của PVC với khí Cl₂."], "ans": 0, "exp": "Thủy phân tinh bột, cellulose, protein, nylon... làm đứt các liên kết trong mạch chính (phản ứng cắt mạch)."}, {"id": "b12_3_5", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 3: Phản ứng trùng hợp, trùng ngưng & hóa tính", "level": "Biết", "type": "mcq", "q": "Phản ứng lưu hóa cao su (đun cao su với lưu huỳnh) thuộc loại phản ứng nào của polymer?", "opts": ["Phản ứng cắt mạch polymer.", "Phản ứng giữ nguyên mạch polymer.", "Phản ứng tăng mạch (khâu mạch) polymer.", "Phản ứng trùng ngưng."], "ans": 2, "exp": "Lưu hóa cao su tạo cầu nối disulfide (–S–S–) nối các mạch cao su lại, thuộc loại phản ứng tăng mạch polymer."}, {"id": "b12_4_1", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 4: Đúng/Sai Đại cương polymer", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Đại cương polymer:", "stmts": [{"text": "Polymer là hợp chất có phân tử khối lớn do nhiều mắt xích liên kết với nhau.", "ans": true, "exp": "Đúng: Đây là định nghĩa chuẩn của polymer."}, {"text": "Hầu hết các polymer đều có nhiệt độ nóng chảy xác định.", "ans": false, "exp": "Sai: Polymer là hỗn hợp các phân tử có hệ số n khác nhau nên nóng chảy trong một khoảng nhiệt độ rộng, KHÔNG có nhiệt độ nóng chảy xác định."}, {"text": "Phản ứng trùng ngưng luôn giải phóng các phân tử nhỏ (thường là H₂O).", "ans": true, "exp": "Đúng: Trùng ngưng kết hợp các monomer đa chức và giải phóng phân tử nhỏ như H₂O."}, {"text": "Poly(vinyl chloride) được điều chế bằng phản ứng trùng ngưng.", "ans": false, "exp": "Sai: PVC được điều chế bằng phản ứng TRÙNG HỢP vinyl chloride (CH₂=CH–Cl)."}], "exp": ""}, {"id": "b12_4_2", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 4: Đúng/Sai Đại cương polymer", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Đại cương polymer:", "stmts": [{"text": "Polyethylene và polypropylene đều có cấu trúc mạch không phân nhánh.", "ans": true, "exp": "Đúng: PE, PP, PVC, amylose, cellulose đều có mạch không phân nhánh."}, {"text": "Amylopectin có cấu trúc mạch mạng không gian.", "ans": false, "exp": "Sai: Amylopectin có cấu trúc mạch PHÂN NHÁNH (mạng không gian là cao su lưu hóa, bakelite)."}, {"text": "Thủy phân nylon-6,6 trong môi trường acid là phản ứng cắt mạch polymer.", "ans": true, "exp": "Đúng: Liên kết amide (–CO–NH–) bị thủy phân làm đứt mạch chính."}, {"text": "Monomer tạo nên polystyrene là styrene (C₆H₅–CH=CH₂).", "ans": true, "exp": "Đúng: Trùng hợp styrene thu được polystyrene (PS)."}], "exp": ""}, {"id": "b12_4_3", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 4: Đúng/Sai Đại cương polymer", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Đại cương polymer:", "stmts": [{"text": "Tinh bột và cellulose đều là polymer thiên nhiên.", "ans": true, "exp": "Đúng: Cả hai đều có sẵn trong tự nhiên (thực vật)."}, {"text": "Tơ visco là polymer tổng hợp hoàn toàn từ dầu mỏ.", "ans": false, "exp": "Sai: Tơ visco là polymer BÁN TỔNG HỢP (nhân tạo), chế biến hóa học từ cellulose thiên nhiên."}, {"text": "Phản ứng lưu hóa cao su làm tăng độ bền và tính đàn hồi của cao su.", "ans": true, "exp": "Đúng: Tạo mạng không gian nhờ cầu nối –S–S– giúp cao su bền nhiệt, đàn hồi tốt hơn."}, {"text": "Tất cả các polymer đều dễ tan trong nước.", "ans": false, "exp": "Sai: Hầu hết các polymer KHÔNG tan trong nước và dung môi thông thường."}], "exp": ""}, {"id": "b12_4_4", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 4: Đúng/Sai Đại cương polymer", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Đại cương polymer:", "stmts": [{"text": "Điều kiện để monomer tham gia trùng ngưng là có ít nhất 2 nhóm chức có khả năng phản ứng.", "ans": true, "exp": "Đúng: Ví dụ –NH₂ và –COOH hoặc –OH và –COOH."}, {"text": "Phản ứng cộng H₂ vào cao su isoprene là phản ứng cắt mạch polymer.", "ans": false, "exp": "Sai: Cộng H₂ vào liên kết đôi C=C không làm đứt mạch chính, đây là phản ứng GIỮ NGUYÊN MẠCH."}, {"text": "Poly(methyl methacrylate) được tổng hợp bằng phản ứng trùng hợp.", "ans": true, "exp": "Đúng: Trùng hợp methyl methacrylate CH₂=C(CH₃)–COOCH₃."}, {"text": "Khối lượng phân tử của 1 mắt xích PE (–CH₂–CH₂–) là 28 amu.", "ans": true, "exp": "Đúng: M(C₂H₄) = 12×2 + 4 = 28."}], "exp": ""}, {"id": "b12_4_5", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 4: Đúng/Sai Đại cương polymer", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Đại cương polymer:", "stmts": [{"text": "Nylon-6,6 thuộc loại polyamide.", "ans": true, "exp": "Đúng: Trong mạch chứa các nhóm amide –NH–CO–."}, {"text": "Poly(ethylene terephthalate) (PET) được điều chế bằng phản ứng trùng hợp.", "ans": false, "exp": "Sai: PET được điều chế bằng phản ứng TRÙNG NGƯNG giữa terephthalic acid và ethylene glycol."}, {"text": "Các polymer nhiệt dẻo có thể tái chế được.", "ans": true, "exp": "Đúng: Polymer nhiệt dẻo chảy mềm khi đun nóng nên có thể ép khuôn tái chế."}, {"text": "Cao su lưu hóa có thể nóng chảy và đúc lại nhiều lần.", "ans": false, "exp": "Sai: Cao su lưu hóa có mạch mạng không gian (nhiệt rắn), không nóng chảy mà bị phân hủy khi đun nóng mạnh."}], "exp": ""}, {"id": "b12_5_1", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 5: Tính M mắt xích & hệ số n", "level": "Hiểu", "type": "short", "q": "Phân tử khối của một mắt xích polyethylene (–CH₂–CH₂–) bằng bao nhiêu?", "ans": "28", "exp": "M(–CH₂–CH₂–) = 12×2 + 1×4 = 28."}, {"id": "b12_5_2", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 5: Tính M mắt xích & hệ số n", "level": "Hiểu", "type": "short", "q": "Phân tử khối của một mắt xích poly(vinyl chloride) (–CH₂–CHCl–) bằng bao nhiêu? (Cho Cl = 35,5)", "ans": "62.5", "exp": "M(C₂H₃Cl) = 24 + 3 + 35,5 = 62,5."}, {"id": "b12_5_3", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 5: Tính M mắt xích & hệ số n", "level": "Hiểu", "type": "short", "q": "Phân tử khối của một mắt xích polypropylene (–CH₂–CH(CH₃)–) bằng bao nhiêu?", "ans": "42", "exp": "M(C₃H₆) = 12×3 + 6 = 42."}, {"id": "b12_5_4", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 5: Tính M mắt xích & hệ số n", "level": "Hiểu", "type": "short", "q": "Một đoạn mạch polyethylene có phân tử khối là 14 000 amu. Hệ số polymer hóa n của đoạn mạch này là bao nhiêu?", "ans": "500", "exp": "n = 14 000 / 28 = 500."}, {"id": "b12_5_5", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 5: Tính M mắt xích & hệ số n", "level": "Hiểu", "type": "short", "q": "Một đoạn mạch polystyrene (–CH₂–CH(C₆H₅)–)ₙ có phân tử khối là 20 800 amu. Hệ số polymer hóa n bằng bao nhiêu? (M mắt xích = 104)", "ans": "200", "exp": "n = 20 800 / 104 = 200."}, {"id": "b12_6_1", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 6: Bài toán hiệu suất & hệ số n", "level": "Vận dụng", "type": "essay", "q": "Trùng hợp 56 kg ethylene với hiệu suất 80%. Khối lượng polyethylene (kg) thu được là bao nhiêu?", "hint": "Áp dụng bảo toàn khối lượng: m(PE) = m(ethylene) × H%.", "ans": "44.8", "exp": "m(PE) = 56 × 80% = 44,8 kg."}, {"id": "b12_6_2", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 6: Bài toán hiệu suất & hệ số n", "level": "Vận dụng", "type": "essay", "q": "Để sản xuất 125 kg PVC từ vinyl chloride với hiệu suất 80%, cần dùng bao nhiêu kg vinyl chloride?", "hint": "Vì hiệu suất H = 80%, nên m(monomer) = m(PVC) / 0,8.", "ans": "156.25", "exp": "m(vinyl chloride) = 125 / 0,8 = 156,25 kg."}, {"id": "b12_6_3", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 6: Bài toán hiệu suất & hệ số n", "level": "Vận dụng", "type": "essay", "q": "Một đoạn mạch tinh bột (–C₆H₁₀O₅–)ₙ có phân tử khối là 162 000 amu. Số mắt xích glucose trong đoạn mạch này là bao nhiêu?", "hint": "Phân tử khối 1 mắt xích C₆H₁₀O₅ là 162.", "ans": "1000", "exp": "n = 162 000 / 162 = 1000 mắt xích."}, {"id": "b12_6_4", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 6: Bài toán hiệu suất & hệ số n", "level": "Vận dụng", "type": "essay", "q": "Trùng hợp 104 gam styrene thu được 83,2 gam polystyrene. Hiệu suất phản ứng trùng hợp (%) là bao nhiêu?", "hint": "H% = (m thực tế / m ban đầu) × 100%.", "ans": "80", "exp": "H = (83,2 / 104) × 100% = 80%."}, {"id": "b12_6_5", "lesson": "b12", "lessonName": "Bài 12", "topic": "Dạng 6: Bài toán hiệu suất & hệ số n", "level": "Vận dụng", "type": "essay", "q": "Tính hệ số polymer hóa n của một mẫu PVC có phân tử khối trung bình là 62 500 amu (M mắt xích = 62,5).", "hint": "Lấy phân tử khối trung bình chia cho M mắt xích (62,5).", "ans": "1000", "exp": "n = 62 500 / 62,5 = 1000."}, {"id": "b13_1_1", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 1: Chất dẻo & Vật liệu composite", "level": "Biết", "type": "mcq", "q": "Polymer nào sau đây được dùng làm thủy tinh hữu cơ (plexiglass) nhờ tính trong suốt, không vỡ vụn?", "opts": ["Poly(methyl methacrylate) (PMMA).", "Polyethylene (PE).", "Poly(vinyl chloride) (PVC).", "Polypropylene (PP)."], "ans": 0, "exp": "PMMA (poly(methyl methacrylate)) trong suốt, cho 90% ánh sáng truyền qua, dùng làm thủy tinh hữu cơ."}, {"id": "b13_1_2", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 1: Chất dẻo & Vật liệu composite", "level": "Biết", "type": "mcq", "q": "Chất dẻo nào sau đây thường dùng để sản xuất ống dẫn nước, vỏ bọc dây điện, da giả?", "opts": ["PVC.", "Tinh bột.", "Cao su buna.", "Tơ tằm."], "ans": 0, "exp": "Poly(vinyl chloride) (PVC) bền, cách điện tốt, dùng làm ống nước và vỏ bọc dây điện."}, {"id": "b13_1_3", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 1: Chất dẻo & Vật liệu composite", "level": "Biết", "type": "mcq", "q": "Thành phần chính của vật liệu composite gồm:", "opts": ["Vật liệu nền (thường là polymer) và vật liệu cốt (sợi thủy tinh, sợi carbon, bột gỗ...).", "Chỉ gồm một loại chất dẻo nguyên chất.", "Kim loại và nước.", "Tinh bột và đường."], "ans": 0, "exp": "Vật liệu composite được tổ hợp từ ít nhất 2 vật liệu khác nhau: vật liệu nền và vật liệu cốt."}, {"id": "b13_1_4", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 1: Chất dẻo & Vật liệu composite", "level": "Biết", "type": "mcq", "q": "Để giảm thiểu rác thải nhựa bảo vệ môi trường, giải pháp nào sau đây KHÔNG nên làm?", "opts": ["Đốt rác thải nhựa trực tiếp ngoài trời.", "Tái chế, tái sử dụng đồ nhựa.", "Dùng túi vải, túi giấy thay túi nylon.", "Sử dụng nhựa phân hủy sinh học."], "ans": 0, "exp": "Đốt rác thải nhựa (nhất là PVC) ngoài trời sinh ra khí độc (HCl, dioxin...) gây ô nhiễm nghiêm trọng."}, {"id": "b13_1_5", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 1: Chất dẻo & Vật liệu composite", "level": "Biết", "type": "mcq", "q": "Polymer dùng để sản xuất màng bọc thực phẩm, túi nylon phổ biến nhất là:", "opts": ["Polyethylene (PE).", "Nylon-6,6.", "Cao su buna-S.", "Polyacrylonitrile."], "ans": 0, "exp": "PE mềm dẻo, không độc, dùng làm túi nylon, màng bọc thực phẩm, chai lọ."}, {"id": "b13_2_1", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 2: Phân loại & Monomer của Tơ", "level": "Biết", "type": "mcq", "q": "Loại tơ nào sau đây thuộc loại tơ thiên nhiên?", "opts": ["Tơ tằm.", "Tơ nylon-6,6.", "Tơ nitron (olon).", "Tơ visco."], "ans": 0, "exp": "Tơ tằm, bông, len là các loại tơ thiên nhiên."}, {"id": "b13_2_2", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 2: Phân loại & Monomer của Tơ", "level": "Biết", "type": "mcq", "q": "Loại tơ nào sau đây thuộc loại tơ bán tổng hợp (nhân tạo)?", "opts": ["Tơ visco và tơ cellulose acetate.", "Tơ tằm và len.", "Tơ nylon-6,6 và tơ capron.", "Tơ nitron."], "ans": 0, "exp": "Tơ visco và tơ cellulose acetate được chế biến hóa học từ cellulose thiên nhiên nên là tơ bán tổng hợp."}, {"id": "b13_2_3", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 2: Phân loại & Monomer của Tơ", "level": "Biết", "type": "mcq", "q": "Tơ nitron (tơ olon) dai, bền nhiệt, giữ nhiệt tốt nên thường dùng dệt vải may áo ấm. Monomer tạo tơ nitron là:", "opts": ["Acrylonitrile (CH₂=CH–CN).", "Ethylene (CH₂=CH₂).", "Styrene (C₆H₅–CH=CH₂).", "Vinyl chloride (CH₂=CH–Cl)."], "ans": 0, "exp": "Trùng hợp acrylonitrile (CH₂=CH–CN) thu được polyacrylonitrile (tơ nitron/olon)."}, {"id": "b13_2_4", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 2: Phân loại & Monomer của Tơ", "level": "Biết", "type": "mcq", "q": "Tơ nylon-6,6 được tổng hợp từ cặp monomer nào sau đây?", "opts": ["Hexamethylenediamine và adipic acid.", "Ethylene glycol và terephthalic acid.", "Vinyl cyanide và buta-1,3-diene.", "Ethylene và styrene."], "ans": 0, "exp": "Nylon-6,6 là sản phẩm trùng ngưng giữa H₂N–(CH₂)₆–NH₂ và HOOC–(CH₂)₄–COOH."}, {"id": "b13_2_5", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 2: Phân loại & Monomer của Tơ", "level": "Biết", "type": "mcq", "q": "Tơ capron (nylon-6) thuộc loại tơ nào sau đây?", "opts": ["Tơ tổng hợp (nhóm polyamide).", "Tơ thiên nhiên.", "Tơ bán tổng hợp.", "Tơ polyester."], "ans": 0, "exp": "Tơ capron là tơ tổng hợp thuộc nhóm polyamide."}, {"id": "b13_3_1", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 3: Cao su & Keo dán tổng hợp", "level": "Biết", "type": "mcq", "q": "Cao su thiên nhiên là polymer của monomer nào sau đây?", "opts": ["Isoprene (2-methylbuta-1,3-diene).", "Buta-1,3-diene.", "Chloroprene.", "Ethylene."], "ans": 0, "exp": "Cao su thiên nhiên là polyisoprene (cấu hình cis)."}, {"id": "b13_3_2", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 3: Cao su & Keo dán tổng hợp", "level": "Biết", "type": "mcq", "q": "Cao su buna được điều chế bằng phản ứng trùng hợp monomer nào?", "opts": ["Buta-1,3-diene (CH₂=CH–CH=CH₂).", "Isoprene.", "Styrene.", "Propylene."], "ans": 0, "exp": "Trùng hợp buta-1,3-diene (có xúc tác Na) tạo cao su buna."}, {"id": "b13_3_3", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 3: Cao su & Keo dán tổng hợp", "level": "Biết", "type": "mcq", "q": "Cao su buna-S (có tính đàn hồi cao, dùng làm lốp xe) được đồng trùng hợp từ:", "opts": ["Buta-1,3-diene và styrene.", "Buta-1,3-diene và acrylonitrile.", "Buta-1,3-diene và lưu huỳnh.", "Isoprene và styrene."], "ans": 0, "exp": "Chữ S trong buna-S là viết tắt của Styrene (đừng nhầm với lưu huỳnh!)."}, {"id": "b13_3_4", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 3: Cao su & Keo dán tổng hợp", "level": "Biết", "type": "mcq", "q": "Cao su buna-N (có tính chống dầu tốt) được đồng trùng hợp từ:", "opts": ["Buta-1,3-diene và acrylonitrile.", "Buta-1,3-diene và nitrogen.", "Isoprene và ammonia.", "Ethylene và acrylonitrile."], "ans": 0, "exp": "Buna-N đồng trùng hợp từ buta-1,3-diene và acrylonitrile (CH₂=CH–CN)."}, {"id": "b13_3_5", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 3: Cao su & Keo dán tổng hợp", "level": "Biết", "type": "mcq", "q": "Thành phần chính của nhựa vá săm xe là dung dịch keo của:", "opts": ["Cao su hòa tan trong dung môi hữu cơ (như xăng, toluene).", "Tinh bột hòa tan trong nước.", "Polyethylene nóng chảy.", "Nhựa urea-formaldehyde."], "ans": 0, "exp": "Nhựa vá săm là dung dịch dạng keo của cao su trong dung môi hữu cơ dễ bay hơi."}, {"id": "b13_4_1", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 4: Đúng/Sai Vật liệu polymer", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Vật liệu polymer:", "stmts": [{"text": "Cao su thiên nhiên có tính đàn hồi, không dẫn điện, không thấm nước.", "ans": true, "exp": "Đúng: Đây là các tính chất đặc trưng của cao su thiên nhiên."}, {"text": "Cao su buna-S chứa nguyên tố lưu huỳnh (S) trong mạch polymer.", "ans": false, "exp": "Sai: Chữ S là viết tắt của Styrene (C₈H₈), nên cao su buna-S chỉ gồm C và H, không chứa lưu huỳnh."}, {"text": "Tơ nylon-6,6 kém bền trong môi trường acid mạnh và kiềm mạnh.", "ans": true, "exp": "Đúng: Vì chứa liên kết amide –CO–NH– dễ bị thủy phân trong acid/kiềm."}, {"text": "Vật liệu composite có độ bền cao hơn so với từng vật liệu thành phần.", "ans": true, "exp": "Đúng: Composite kết hợp ưu điểm của vật liệu nền và vật liệu cốt."}], "exp": ""}, {"id": "b13_4_2", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 4: Đúng/Sai Vật liệu polymer", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Vật liệu polymer:", "stmts": [{"text": "Tơ tằm và len đều có nguồn gốc từ động vật (bản chất protein).", "ans": true, "exp": "Đúng: Tơ tằm và lông cừu (len) có bản chất là protein."}, {"text": "Tơ visco thuộc loại tơ tổng hợp.", "ans": false, "exp": "Sai: Tơ visco là tơ BÁN TỔNG HỢP (chế biến từ cellulose thiên nhiên)."}, {"text": "Poly(methyl methacrylate) được dùng làm thủy tinh hữu cơ.", "ans": true, "exp": "Đúng: PMMA trong suốt, nhẹ, bền, làm kính máy bay, kính bảo hộ."}, {"text": "Keo dán epoxy gồm 2 thành phần là nhựa epoxy và chất đóng rắn.", "ans": true, "exp": "Đúng: Khi trộn 2 thành phần sẽ tạo mạng không gian gắn kết rất chắc."}], "exp": ""}, {"id": "b13_4_3", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 4: Đúng/Sai Vật liệu polymer", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Vật liệu polymer:", "stmts": [{"text": "Tơ nitron (olon) có khả năng giữ nhiệt tốt nên dùng may áo ấm.", "ans": true, "exp": "Đúng: Tơ nitron dai, bền nhiệt và giữ nhiệt rất tốt."}, {"text": "Không nên giặt quần áo bằng tơ tằm với xà phòng có tính kiềm mạnh.", "ans": true, "exp": "Đúng: Tơ tằm có liên kết peptide dễ bị thủy phân trong môi trường kiềm."}, {"text": "Cao su buna-N có tính chống dầu kém hơn cao su thiên nhiên.", "ans": false, "exp": "Sai: Cao su buna-N có tính chống dầu RẤT TỐT (tốt hơn cao su thiên nhiên)."}, {"text": "Nhựa PE có thể dùng làm túi đựng thực phẩm.", "ans": true, "exp": "Đúng: PE an toàn, dẻo, không thấm nước."}], "exp": ""}, {"id": "b13_4_4", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 4: Đúng/Sai Vật liệu polymer", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Vật liệu polymer:", "stmts": [{"text": "Quá trình lưu hóa cao su làm biến đổi cao su từ mạch không nhánh sang mạng không gian.", "ans": true, "exp": "Đúng: Các cầu nối –S–S– liên kết các mạch lại thành mạng không gian."}, {"text": "Bông và đay thuộc loại tơ tổng hợp.", "ans": false, "exp": "Sai: Bông và đay là tơ THIÊN NHIÊN (thành phần chính là cellulose)."}, {"text": "Rác thải nhựa rất khó phân hủy sinh học trong tự nhiên.", "ans": true, "exp": "Đúng: Đa số chất dẻo như PE, PP, PVC tồn tại hàng trăm năm ngoài môi trường."}, {"text": "Keo dán poly(urea-formaldehyde) thường dùng để dán gỗ, ván ép.", "ans": true, "exp": "Đúng: Keo urea-formaldehyde có độ kết dính tốt với vật liệu gỗ."}], "exp": ""}, {"id": "b13_4_5", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 4: Đúng/Sai Vật liệu polymer", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Vật liệu polymer:", "stmts": [{"text": "Tơ capron và tơ nylon-6,6 đều chứa nguyên tố nitrogen (N).", "ans": true, "exp": "Đúng: Cả hai đều là polyamide có nhóm –CO–NH–."}, {"text": "Cao su thiên nhiên là polymer của buta-1,3-diene.", "ans": false, "exp": "Sai: Cao su thiên nhiên là polymer của ISOPRENE (2-methylbuta-1,3-diene)."}, {"text": "Vật liệu composite cốt sợi carbon nhẹ và rất bền, dùng làm vỏ máy bay, xe đua.", "ans": true, "exp": "Đúng: Composite cốt sợi carbon có tỉ trọng nhỏ và độ bền cơ học rất cao."}, {"text": "PMMA được điều chế bằng phản ứng trùng hợp.", "ans": true, "exp": "Đúng: Trùng hợp methyl methacrylate."}], "exp": ""}, {"id": "b13_5_1", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 5: Phân loại & Đếm vật liệu polymer", "level": "Hiểu", "type": "short", "q": "Cho các polymer: PE, PVC, tơ tằm, cao su buna, PMMA. Có bao nhiêu polymer thường dùng làm CHẤT DẺO?", "ans": "3", "exp": "3 chất dẻo là: PE, PVC, PMMA."}, {"id": "b13_5_2", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 5: Phân loại & Đếm vật liệu polymer", "level": "Hiểu", "type": "short", "q": "Cho các loại tơ: tơ tằm, tơ visco, tơ nylon-6,6, tơ nitron, tơ capron. Có bao nhiêu loại là TƠ TỔNG HỢP?", "ans": "3", "exp": "3 tơ tổng hợp là: nylon-6,6, nitron, capron (tơ tằm là thiên nhiên, visco là bán tổng hợp)."}, {"id": "b13_5_3", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 5: Phân loại & Đếm vật liệu polymer", "level": "Hiểu", "type": "short", "q": "Cho các vật liệu: bông, len, tơ tằm, tơ visco, tơ nylon-6,6. Có bao nhiêu loại là TƠ THIÊN NHIÊN?", "ans": "3", "exp": "3 tơ thiên nhiên là: bông, len, tơ tằm."}, {"id": "b13_5_4", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 5: Phân loại & Đếm vật liệu polymer", "level": "Hiểu", "type": "short", "q": "Cho các polymer: cao su thiên nhiên, cao su buna, cao su buna-S, cao su buna-N. Có bao nhiêu loại cao su chứa nguyên tố nitrogen (N)?", "ans": "1", "exp": "Chỉ có 1 loại là cao su buna-N (chứa nhóm –CN từ acrylonitrile)."}, {"id": "b13_5_5", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 5: Phân loại & Đếm vật liệu polymer", "level": "Hiểu", "type": "short", "q": "Phân tử khối của 1 mắt xích tơ nitron (–CH₂–CH(CN)–) bằng bao nhiêu?", "ans": "53", "exp": "M(C₃H₃N) = 12×3 + 3 + 14 = 53."}, {"id": "b13_6_1", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 6: Tính toán vật liệu polymer", "level": "Vận dụng", "type": "essay", "q": "Phân tử khối của 1 mắt xích cao su thiên nhiên (–C₅H₈–) là 68. Một đoạn mạch cao su thiên nhiên có M = 68 000 amu thì có bao nhiêu mắt xích isoprene?", "hint": "n = M(polymer) / M(mắt xích).", "ans": "1000", "exp": "n = 68 000 / 68 = 1000 mắt xích."}, {"id": "b13_6_2", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 6: Tính toán vật liệu polymer", "level": "Vận dụng", "type": "essay", "q": "Trùng hợp 108 kg buta-1,3-diene thu được cao su buna với hiệu suất 75%. Tính khối lượng cao su buna (kg) thu được.", "hint": "m(cao su buna) = 108 × 75%.", "ans": "81", "exp": "m = 108 × 0,75 = 81 kg."}, {"id": "b13_6_3", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 6: Tính toán vật liệu polymer", "level": "Vận dụng", "type": "essay", "q": "Trùng hợp 53 kg acrylonitrile với hiệu suất 90% thu được bao nhiêu kg tơ nitron?", "hint": "m(tơ nitron) = m(acrylonitrile) × H%.", "ans": "47.7", "exp": "m = 53 × 0,9 = 47,7 kg."}, {"id": "b13_6_4", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 6: Tính toán vật liệu polymer", "level": "Vận dụng", "type": "essay", "q": "Đốt cháy hoàn toàn 1 mắt xích cao su thiên nhiên (C₅H₈) cần bao nhiêu phân tử O₂?", "hint": "Cân bằng: C₅H₈ + 7O₂ → 5CO₂ + 4H₂O.", "ans": "7", "exp": "Số phân tử O₂ = 5 + 8/4 = 7."}, {"id": "b13_6_5", "lesson": "b13", "lessonName": "Bài 13", "topic": "Dạng 6: Tính toán vật liệu polymer", "level": "Vận dụng", "type": "essay", "q": "Cho 100 gam cao su thiên nhiên (M mắt xích = 68) phản ứng vừa đủ với bao nhiêu gam Br₂? (Làm tròn đến hàng đơn vị, lấy Br₂ = 160)", "hint": "Mỗi mắt xích C₅H₈ có 1 liên kết đôi C=C nên cộng 1 Br₂: m(Br₂) = (100/68) × 160.", "ans": "235", "exp": "n(mắt xích) = 100/68 mol → m(Br₂) = (100/68) × 160 ≈ 235 gam."}, {"id": "b15_1_1", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 1: Cặp oxi hóa – khử & Thế điện cực", "level": "Biết", "type": "mcq", "q": "Kí hiệu cặp oxi hóa – khử của kim loại đồng (Cu) và ion Cu²⁺ được viết đúng là:", "opts": ["Cu²⁺/Cu.", "Cu/Cu²⁺.", "Cu²⁺/Cu⁺.", "Cu⁺/Cu²⁺."], "ans": 0, "exp": "Quy ước viết dạng oxi hóa trước, dạng khử sau: Oxh/Kh → Cu²⁺/Cu."}, {"id": "b15_1_2", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 1: Cặp oxi hóa – khử & Thế điện cực", "level": "Biết", "type": "mcq", "q": "Điều kiện chuẩn để đo thế điện cực chuẩn (E°) của một cặp oxi hóa – khử kim loại là:", "opts": ["Nồng độ ion kim loại 1 M, nhiệt độ 25 °C (298 K).", "Nồng độ ion kim loại 0,1 M, nhiệt độ 0 °C.", "Nồng độ ion kim loại 2 M, nhiệt độ 100 °C.", "Áp suất 10 bar, nhiệt độ 25 °C."], "ans": 0, "exp": "Điều kiện chuẩn: nồng độ ion trong dung dịch là 1 M, áp suất khí 1 bar, nhiệt độ 25 °C (298 K)."}, {"id": "b15_1_3", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 1: Cặp oxi hóa – khử & Thế điện cực", "level": "Biết", "type": "mcq", "q": "Theo quy ước quốc tế, thế điện cực chuẩn của điện cực hydrogen chuẩn (2H⁺/H₂) có giá trị bằng:", "opts": ["0,00 V.", "+1,00 V.", "−1,00 V.", "+0,34 V."], "ans": 0, "exp": "Quy ước E°(2H⁺/H₂) = 0,00 V làm mốc so sánh cho mọi cặp oxi hóa – khử khác."}, {"id": "b15_1_4", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 1: Cặp oxi hóa – khử & Thế điện cực", "level": "Biết", "type": "mcq", "q": "Giá trị thế điện cực chuẩn E°(Mⁿ⁺/M) càng NHỎ (càng âm) thì:", "opts": ["Tính khử của kim loại M càng mạnh, tính oxi hóa của ion Mⁿ⁺ càng yếu.", "Tính khử của kim loại M càng yếu.", "Tính oxi hóa của ion Mⁿ⁺ càng mạnh.", "Kim loại M không phản ứng với acid."], "ans": 0, "exp": "E° càng nhỏ → tính khử của M càng mạnh (dễ nhường e) và tính oxi hóa của Mⁿ⁺ càng yếu."}, {"id": "b15_1_5", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 1: Cặp oxi hóa – khử & Thế điện cực", "level": "Biết", "type": "mcq", "q": "Cho E°(Zn²⁺/Zn) = −0,76 V và E°(Cu²⁺/Cu) = +0,34 V. Kim loại có tính khử mạnh hơn là:", "opts": ["Zn.", "Cu.", "Bằng nhau.", "Không xác định được."], "ans": 0, "exp": "Vì −0,76 V < +0,34 V nên Zn có tính khử mạnh hơn Cu."}, {"id": "b15_2_1", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 2: Cấu tạo & Hoạt động Pin Galvani", "level": "Biết", "type": "mcq", "q": "Trong pin Galvani (pin điện hóa), quá trình xảy ra ở cực âm (anode) luôn là:", "opts": ["Quá trình oxi hóa (nhường electron).", "Quá trình khử (nhận electron).", "Quá trình trung hòa.", "Không có phản ứng hóa học."], "ans": 0, "exp": "Ghi nhớ nhanh: Anode – Âm – Oxi hóa (nhường e)."}, {"id": "b15_2_2", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 2: Cấu tạo & Hoạt động Pin Galvani", "level": "Biết", "type": "mcq", "q": "Trong pin Galvani Zn–Cu, chiều dòng electron di chuyển ở mạch ngoài là:", "opts": ["Từ cực âm (Zn) sang cực dương (Cu).", "Từ cực dương (Cu) sang cực âm (Zn).", "Đi qua cầu muối từ Cu sang Zn.", "Không di chuyển."], "ans": 0, "exp": "Ở mạch ngoài, electron đi từ cực âm (anode, nơi nhường e) sang cực dương (cathode, nơi nhận e)."}, {"id": "b15_2_3", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 2: Cấu tạo & Hoạt động Pin Galvani", "level": "Biết", "type": "mcq", "q": "Vai trò của cầu muối trong pin Galvani là:", "opts": ["Đóng kín mạch điện và trung hòa điện tích hai dung dịch.", "Tạo ra electron cho mạch ngoài.", "Làm tăng khối lượng thanh kẽm.", "Ngăn không cho dòng điện chạy qua."], "ans": 0, "exp": "Cầu muối chứa dung dịch chất điện li (như KCl, KNO₃) giúp đóng kín mạch và trung hòa điện tích."}, {"id": "b15_2_4", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 2: Cấu tạo & Hoạt động Pin Galvani", "level": "Biết", "type": "mcq", "q": "Trong pin Galvani Zn–Cu đang hoạt động, khối lượng hai điện cực thay đổi như thế nào?", "opts": ["Thanh Zn giảm khối lượng, thanh Cu tăng khối lượng.", "Thanh Zn tăng, thanh Cu giảm.", "Cả hai thanh đều tăng.", "Cả hai thanh đều không đổi."], "ans": 0, "exp": "Zn bị oxi hóa tan vào dung dịch (Zn → Zn²⁺ + 2e) nên giảm khối lượng; Cu²⁺ nhận e bám lên thanh Cu (Cu²⁺ + 2e → Cu) nên tăng khối lượng."}, {"id": "b15_2_5", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 2: Cấu tạo & Hoạt động Pin Galvani", "level": "Biết", "type": "mcq", "q": "Công thức tính sức điện động chuẩn của pin Galvani (E°pin) là:", "opts": ["E°pin = E°cathode − E°anode.", "E°pin = E°anode − E°cathode.", "E°pin = E°cathode + E°anode.", "E°pin = E°cathode × E°anode."], "ans": 0, "exp": "Sức điện động chuẩn luôn dương: E°pin = E°(+) − E°(−) = E°cathode − E°anode."}, {"id": "b15_3_1", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 3: Dự đoán phản ứng & Pin thực tế", "level": "Biết", "type": "mcq", "q": "Cho E°(Fe²⁺/Fe) = −0,44 V và E°(Cu²⁺/Cu) = +0,34 V. Phản ứng nào sau đây tự xảy ra ở điều kiện chuẩn?", "opts": ["Fe + Cu²⁺ → Fe²⁺ + Cu.", "Cu + Fe²⁺ → Cu²⁺ + Fe.", "Fe + Cu → Fe²⁺ + Cu²⁺.", "Không có phản ứng nào."], "ans": 0, "exp": "Chất oxi hóa mạnh (Cu²⁺) tác dụng với chất khử mạnh (Fe) tạo chất oxi hóa yếu hơn và chất khử yếu hơn."}, {"id": "b15_3_2", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 3: Dự đoán phản ứng & Pin thực tế", "level": "Biết", "type": "mcq", "q": "Loại nguồn điện nào sau đây có thể sạc lại nhiều lần (pin thứ cấp)?", "opts": ["Acquy chì và pin lithium-ion.", "Pin khô (pin kẽm–carbon).", "Pin kiềm dùng một lần.", "Cả 3 loại trên."], "ans": 0, "exp": "Acquy chì và pin lithium-ion (trong điện thoại, xe điện) là pin sạc được nhiều lần."}, {"id": "b15_3_3", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 3: Dự đoán phản ứng & Pin thực tế", "level": "Biết", "type": "mcq", "q": "Pin nhiên liệu hydrogen–oxygen hoạt động dựa trên phản ứng tạo ra sản phẩm thân thiện môi trường là:", "opts": ["H₂O.", "CO₂.", "SO₂.", "NO₂."], "ans": 0, "exp": "Phản ứng tổng quát trong pin nhiên liệu: 2H₂ + O₂ → 2H₂O, không thải khí nhà kính."}, {"id": "b15_3_4", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 3: Dự đoán phản ứng & Pin thực tế", "level": "Biết", "type": "mcq", "q": "Pin Mặt Trời (quang điện) chuyển hóa trực tiếp dạng năng lượng nào thành điện năng?", "opts": ["Quang năng (năng lượng ánh sáng).", "Nhiệt năng.", "Hóa năng.", "Cơ năng."], "ans": 0, "exp": "Pin Mặt Trời chuyển hóa trực tiếp quang năng thành điện năng."}, {"id": "b15_3_5", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 3: Dự đoán phản ứng & Pin thực tế", "level": "Biết", "type": "mcq", "q": "Cho E°(Mg²⁺/Mg) = −2,36 V; E°(Fe²⁺/Fe) = −0,44 V; E°(Ag⁺/Ag) = +0,80 V. Ion có tính oxi hóa MẠNH NHẤT là:", "opts": ["Ag⁺.", "Fe²⁺.", "Mg²⁺.", "Mg."], "ans": 0, "exp": "Cặp Ag⁺/Ag có E° lớn nhất (+0,80 V) nên ion Ag⁺ có tính oxi hóa mạnh nhất."}, {"id": "b15_4_1", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 4: Đúng/Sai Thế điện cực & Pin", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Thế điện cực và Pin điện hóa:", "stmts": [{"text": "Trong pin Galvani, anode là cực âm và xảy ra quá trình oxi hóa.", "ans": true, "exp": "Đúng: Pin Galvani có Anode là cực âm (nhường e, quá trình oxi hóa)."}, {"text": "Trong pin Galvani Zn–Cu, electron chạy từ điện cực Cu sang điện cực Zn ở mạch ngoài.", "ans": false, "exp": "Sai: Electron chạy từ cực âm (Zn) sang cực dương (Cu) ở mạch ngoài."}, {"text": "Sức điện động chuẩn của pin Galvani luôn là một số dương.", "ans": true, "exp": "Đúng: Vì E°pin = E°(lớn) − E°(nhỏ) > 0."}, {"text": "Cho E°(Zn²⁺/Zn) = −0,76 V và E°(Cu²⁺/Cu) = +0,34 V thì E°pin(Zn–Cu) = 1,10 V.", "ans": true, "exp": "Đúng: E°pin = 0,34 − (−0,76) = 1,10 V."}], "exp": ""}, {"id": "b15_4_2", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 4: Đúng/Sai Thế điện cực & Pin", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Thế điện cực và Pin điện hóa:", "stmts": [{"text": "Kim loại có E°(Mⁿ⁺/M) < 0 đều đẩy được khí H₂ ra khỏi dung dịch HCl loãng.", "ans": true, "exp": "Đúng: Vì E°(Mⁿ⁺/M) < E°(2H⁺/H₂) = 0 V nên M khử được H⁺ thành H₂."}, {"text": "Kim loại Cu (E° = +0,34 V) tan được trong dung dịch HCl loãng tạo khí H₂.", "ans": false, "exp": "Sai: Vì +0,34 V > 0 V nên Cu KHÔNG đẩy được H₂ ra khỏi dung dịch HCl loãng."}, {"text": "Pin lithium-ion nhẹ, mật độ năng lượng cao, sạc được nhiều lần.", "ans": true, "exp": "Đúng: Đây là ưu điểm nổi bật của pin Li-ion trong điện thoại, laptop."}, {"text": "Pin nhiên liệu thải ra rất nhiều khí CO₂ gây hiệu ứng nhà kính.", "ans": false, "exp": "Sai: Pin nhiên liệu hydrogen chỉ thải ra nước (H₂O), rất thân thiện môi trường."}], "exp": ""}, {"id": "b15_4_3", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 4: Đúng/Sai Thế điện cực & Pin", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Thế điện cực và Pin điện hóa:", "stmts": [{"text": "Trong pin Galvani Fe–Ag, điện cực Fe đóng vai trò là anode (cực âm).", "ans": true, "exp": "Đúng: Vì E°(Fe²⁺/Fe) = −0,44 V < E°(Ag⁺/Ag) = +0,80 V nên Fe là cực âm."}, {"text": "Trong pin Fe–Ag, tại cathode xảy ra quá trình: Ag⁺ + 1e → Ag.", "ans": true, "exp": "Đúng: Tại cực dương (cathode) xảy ra quá trình khử ion Ag⁺."}, {"text": "Khi pin Fe–Ag hoạt động, khối lượng thanh Ag giảm dần.", "ans": false, "exp": "Sai: Ag sinh ra bám lên thanh Ag nên khối lượng thanh Ag TĂNG dần."}, {"text": "Cầu muối giúp duy trì sự trung hòa điện tích ở hai dung dịch điện li.", "ans": true, "exp": "Đúng: Các ion trong cầu muối di chuyển vào hai cốc để bù trừ điện tích."}], "exp": ""}, {"id": "b15_4_4", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 4: Đúng/Sai Thế điện cực & Pin", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Thế điện cực và Pin điện hóa:", "stmts": [{"text": "Thế điện cực chuẩn E° càng lớn thì tính oxi hóa của dạng oxi hóa càng mạnh.", "ans": true, "exp": "Đúng: Ví dụ Ag⁺ (+0,80 V) có tính oxi hóa mạnh hơn Cu²⁺ (+0,34 V)."}, {"text": "Cho E°(Ni²⁺/Ni) = −0,26 V và E°(Cu²⁺/Cu) = +0,34 V. Phản ứng Cu + Ni²⁺ → Cu²⁺ + Ni tự xảy ra.", "ans": false, "exp": "Sai: E°(Ni²⁺/Ni) < E°(Cu²⁺/Cu) nên Ni mới đẩy được Cu²⁺, chiều ngược lại KHÔNG tự xảy ra."}, {"text": "Pin Galvani chuyển hóa trực tiếp hóa năng thành điện năng.", "ans": true, "exp": "Đúng: Dựa vào phản ứng oxi hóa – khử tự diễn biến."}, {"text": "Acquy chì dùng trên ô tô, xe máy là loại nguồn điện có thể sạc lại.", "ans": true, "exp": "Đúng: Acquy chì là pin thứ cấp, sạc lại được nhiều lần."}], "exp": ""}, {"id": "b15_4_5", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 4: Đúng/Sai Thế điện cực & Pin", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Thế điện cực và Pin điện hóa:", "stmts": [{"text": "Kí hiệu pin điện hóa Zn–Cu chuẩn là: (−) Zn | Zn²⁺ (1 M) || Cu²⁺ (1 M) | Cu (+).", "ans": true, "exp": "Đúng: Viết cực âm bên trái, cầu muối (||) ở giữa, cực dương bên phải."}, {"text": "Để tính E°pin, ta lấy E°anode trừ đi E°cathode.", "ans": false, "exp": "Sai: Công thức đúng là E°pin = E°cathode − E°anode."}, {"text": "Khi pin hoạt động, nồng độ ion ở cốc anode tăng lên.", "ans": true, "exp": "Đúng: Kim loại ở anode tan ra tạo thêm cation Mⁿ⁺ làm nồng độ tăng."}, {"text": "Giá trị E° của cặp 2H⁺/H₂ được quy ước bằng 0 V.", "ans": true, "exp": "Đúng: Điện cực hydrogen chuẩn có E° = 0,00 V."}], "exp": ""}, {"id": "b15_5_1", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 5: Tính sức điện động chuẩn E°pin", "level": "Hiểu", "type": "short", "q": "Cho E°(Zn²⁺/Zn) = −0,76 V và E°(Cu²⁺/Cu) = +0,34 V. Tính sức điện động chuẩn E°pin (V) của pin Zn–Cu.", "ans": "1.1", "exp": "E°pin = 0,34 − (−0,76) = 1,10 V (nhập 1.1 hoặc 1,1)."}, {"id": "b15_5_2", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 5: Tính sức điện động chuẩn E°pin", "level": "Hiểu", "type": "short", "q": "Cho E°(Fe²⁺/Fe) = −0,44 V và E°(Cu²⁺/Cu) = +0,34 V. Tính E°pin (V) của pin Fe–Cu.", "ans": "0.78", "exp": "E°pin = 0,34 − (−0,44) = 0,78 V."}, {"id": "b15_5_3", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 5: Tính sức điện động chuẩn E°pin", "level": "Hiểu", "type": "short", "q": "Cho E°(Cu²⁺/Cu) = +0,34 V và E°(Ag⁺/Ag) = +0,80 V. Tính E°pin (V) của pin Cu–Ag.", "ans": "0.46", "exp": "E°pin = 0,80 − 0,34 = 0,46 V."}, {"id": "b15_5_4", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 5: Tính sức điện động chuẩn E°pin", "level": "Hiểu", "type": "short", "q": "Cho E°(Zn²⁺/Zn) = −0,76 V và E°(Ag⁺/Ag) = +0,80 V. Tính E°pin (V) của pin Zn–Ag.", "ans": "1.56", "exp": "E°pin = 0,80 − (−0,76) = 1,56 V."}, {"id": "b15_5_5", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 5: Tính sức điện động chuẩn E°pin", "level": "Hiểu", "type": "short", "q": "Cho E°(Mg²⁺/Mg) = −2,36 V và E°(Zn²⁺/Zn) = −0,76 V. Tính E°pin (V) của pin Mg–Zn.", "ans": "1.6", "exp": "E°pin = −0,76 − (−2,36) = 1,60 V."}, {"id": "b15_6_1", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 6: Tìm E° & Tính khối lượng điện cực", "level": "Vận dụng", "type": "essay", "q": "Biết pin Galvani X–Cu có sức điện động chuẩn E°pin = 0,60 V (X là cực âm) và E°(Cu²⁺/Cu) = +0,34 V. Tính E°(X²⁺/X) theo đơn vị V.", "hint": "E°pin = E°(Cu²⁺/Cu) − E°(X²⁺/X) → E°(X²⁺/X) = 0,34 − 0,60.", "ans": "-0.26", "exp": "E°(X²⁺/X) = 0,34 − 0,60 = −0,26 V."}, {"id": "b15_6_2", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 6: Tìm E° & Tính khối lượng điện cực", "level": "Vận dụng", "type": "essay", "q": "Biết pin Galvani Zn–Y có E°pin = 0,63 V (Zn là cực âm, E° = −0,76 V). Tính E°(Y²⁺/Y) theo đơn vị V.", "hint": "E°(Y²⁺/Y) = E°(Zn²⁺/Zn) + E°pin.", "ans": "-0.13", "exp": "E°(Y²⁺/Y) = −0,76 + 0,63 = −0,13 V."}, {"id": "b15_6_3", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 6: Tìm E° & Tính khối lượng điện cực", "level": "Vận dụng", "type": "essay", "q": "Để thắp sáng một bóng đèn LED cần hiệu điện thế tối thiểu 3,0 V. Cần mắc nối tiếp ít nhất bao nhiêu pin Zn–Cu (E°pin = 1,10 V)?", "hint": "Lấy 3,0 / 1,10 ≈ 2,73 rồi làm tròn lên số nguyên.", "ans": "3", "exp": "3 pin mắc nối tiếp cho hiệu điện thế 3 × 1,10 = 3,30 V ≥ 3,0 V."}, {"id": "b15_6_4", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 6: Tìm E° & Tính khối lượng điện cực", "level": "Vận dụng", "type": "essay", "q": "Trong pin Zn–Cu, khi thanh Zn giảm 6,5 gam (M(Zn) = 65) thì có bao nhiêu mol electron đã chạy qua mạch ngoài?", "hint": "n(Zn) = 6,5 / 65 = 0,1 mol. Mỗi mol Zn nhường 2 mol e.", "ans": "0.2", "exp": "Zn → Zn²⁺ + 2e ⇒ n(e) = 2 × 0,1 = 0,2 mol."}, {"id": "b15_6_5", "lesson": "b15", "lessonName": "Bài 15", "topic": "Dạng 6: Tìm E° & Tính khối lượng điện cực", "level": "Vận dụng", "type": "essay", "q": "Trong pin Zn–Cu, khi thanh Zn giảm 6,5 gam thì khối lượng thanh Cu (M = 64) tăng thêm bao nhiêu gam?", "hint": "n(Cu) = n(Zn) = 0,1 mol → m(Cu) = 0,1 × 64.", "ans": "6.4", "exp": "n(Cu) = n(Zn) = 0,1 mol ⇒ m(Cu) tăng = 0,1 × 64 = 6,4 gam."}, {"id": "b16_1_1", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 1: Nguyên tắc & Sản phẩm điện phân", "level": "Biết", "type": "mcq", "q": "Trong bình điện phân, cực âm (cathode) là nơi xảy ra quá trình nào sau đây?", "opts": ["Quá trình khử (nhận electron).", "Quá trình oxi hóa (nhường electron).", "Quá trình đốt cháy.", "Không có quá trình nào."], "ans": 0, "exp": "Luôn nhớ cho cả Pin và Điện phân: Cathode luôn là nơi xảy ra quá trình KHỬ (nhận e); Anode luôn là nơi xảy ra quá trình OXI HÓA (nhường e)."}, {"id": "b16_1_2", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 1: Nguyên tắc & Sản phẩm điện phân", "level": "Biết", "type": "mcq", "q": "Khi điện phân nóng chảy NaCl với điện cực trơ, sản phẩm thu được ở cathode (cực âm) là:", "opts": ["Kim loại Na.", "Khí Cl₂.", "Khí H₂.", "Dung dịch NaOH."], "ans": 0, "exp": "Tại cathode (−): ion Na⁺ nhận 1e tạo kim loại Na (Na⁺ + 1e → Na)."}, {"id": "b16_1_3", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 1: Nguyên tắc & Sản phẩm điện phân", "level": "Biết", "type": "mcq", "q": "Khi điện phân dung dịch CuSO₄ với điện cực trơ (graphite), sản phẩm thu được ở cathode là:", "opts": ["Kim loại Cu.", "Khí O₂.", "Khí H₂.", "Khí SO₂."], "ans": 0, "exp": "Tại cathode (−): Cu²⁺ có tính oxi hóa mạnh hơn H₂O nên bị khử trước tạo Cu."}, {"id": "b16_1_4", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 1: Nguyên tắc & Sản phẩm điện phân", "level": "Biết", "type": "mcq", "q": "Khi điện phân dung dịch CuSO₄ với điện cực trơ, khí thoát ra ở anode (cực dương) là:", "opts": ["Khí O₂.", "Khí H₂.", "Khí SO₂.", "Khí Cl₂."], "ans": 0, "exp": "Ion SO₄²⁻ không bị oxi hóa trong nước, nên H₂O bị oxi hóa ở anode: 2H₂O → O₂ + 4H⁺ + 4e."}, {"id": "b16_1_5", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 1: Nguyên tắc & Sản phẩm điện phân", "level": "Biết", "type": "mcq", "q": "Khi điện phân dung dịch NaCl bão hòa có màng ngăn (điện cực trơ), sản phẩm thu được gồm:", "opts": ["Dung dịch NaOH, khí H₂ và khí Cl₂.", "Kim loại Na và khí Cl₂.", "Dung dịch NaOH và khí O₂.", "Kim loại Na và khí H₂."], "ans": 0, "exp": "2NaCl + 2H₂O —(đpdd, cmn)→ 2NaOH + H₂↑ + Cl₂↑."}, {"id": "b16_2_1", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 2: Ứng dụng điện phân (Al, Tinh luyện, Mạ điện)", "level": "Biết", "type": "mcq", "q": "Khi điện phân dung dịch gồm CuSO₄ và H₂SO₄ (điện cực trơ), chất bị khử đầu tiên ở cathode là:", "opts": ["Ion Cu²⁺.", "Ion H⁺.", "Phân tử H₂O.", "Ion SO₄²⁻."], "ans": 0, "exp": "Vì E°(Cu²⁺/Cu) = +0,34 V > E°(2H⁺/H₂) = 0 V nên Cu²⁺ bị khử trước."}, {"id": "b16_2_2", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 2: Ứng dụng điện phân (Al, Tinh luyện, Mạ điện)", "level": "Biết", "type": "mcq", "q": "Khi điện phân dung dịch Na₂SO₄ với điện cực trơ, thực chất là quá trình điện phân:", "opts": ["Nước (tạo H₂ ở cathode và O₂ ở anode).", "Kim loại Na ở cathode.", "Lưu huỳnh ở anode.", "Muối Na₂SO₄ nóng chảy."], "ans": 0, "exp": "Na⁺ và SO₄²⁻ không bị điện phân trong dung dịch nước, nên H₂O bị điện phân ở cả 2 điện cực."}, {"id": "b16_2_3", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 2: Ứng dụng điện phân (Al, Tinh luyện, Mạ điện)", "level": "Biết", "type": "mcq", "q": "Trong công nghiệp, kim loại nhôm (Al) được sản xuất bằng phương pháp:", "opts": ["Điện phân nóng chảy Al₂O₃ (có mặt cryolite Na₃AlF₆).", "Điện phân dung dịch AlCl₃.", "Dùng CO khử Al₂O₃.", "Dùng Fe đẩy Al ra khỏi Al₂(SO₄)₃."], "ans": 0, "exp": "Nhôm là kim loại hoạt động mạnh nên chỉ điều chế bằng điện phân nóng chảy Al₂O₃."}, {"id": "b16_2_4", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 2: Ứng dụng điện phân (Al, Tinh luyện, Mạ điện)", "level": "Biết", "type": "mcq", "q": "Trong tinh luyện đồng (Cu) bằng phương pháp điện phân dung dịch CuSO₄, thanh đồng thô (chưa tinh khiết) được mắc làm:", "opts": ["Anode (cực dương).", "Cathode (cực âm).", "Cầu muối.", "Vỏ bình điện phân."], "ans": 0, "exp": "Đồng thô làm anode để bị oxi hóa tan ra (Cu → Cu²⁺ + 2e), còn đồng tinh khiết bám lên cathode."}, {"id": "b16_2_5", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 2: Ứng dụng điện phân (Al, Tinh luyện, Mạ điện)", "level": "Biết", "type": "mcq", "q": "Để mạ bạc (Ag) lên một chiếc thìa bằng đồng bằng phương pháp điện phân, chiếc thìa cần mạ được mắc làm:", "opts": ["Cathode (cực âm).", "Anode (cực dương).", "Không nối với nguồn điện.", "Cả hai cực."], "ans": 0, "exp": "Vật cần mạ luôn mắc làm cathode (cực âm) để ion kim loại (Ag⁺) bị khử bám đều lên bề mặt vật."}, {"id": "b16_3_1", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 3: So sánh Pin – Điện phân & Bán phản ứng", "level": "Biết", "type": "mcq", "q": "Khi điện phân dung dịch CuCl₂ với điện cực trơ, quá trình xảy ra ở anode là:", "opts": ["2Cl⁻ → Cl₂ + 2e.", "Cu²⁺ + 2e → Cu.", "2H₂O + 2e → H₂ + 2OH⁻.", "Cu → Cu²⁺ + 2e."], "ans": 0, "exp": "Ở anode (cực dương) xảy ra quá trình oxi hóa ion Cl⁻ thành khí Cl₂."}, {"id": "b16_3_2", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 3: So sánh Pin – Điện phân & Bán phản ứng", "level": "Biết", "type": "mcq", "q": "Khi điện phân dung dịch NaCl (không có màng ngăn), sản phẩm chính thu được trong dung dịch là:", "opts": ["Nước Javel (NaCl, NaClO).", "Dung dịch HCl.", "Kim loại Na.", "Dung dịch H₂SO₄."], "ans": 0, "exp": "Không có màng ngăn nên Cl₂ sinh ra tác dụng ngay với NaOH tạo nước Javel (NaCl + NaClO)."}, {"id": "b16_3_3", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 3: So sánh Pin – Điện phân & Bán phản ứng", "level": "Biết", "type": "mcq", "q": "Vai trò chính của cryolite (Na₃AlF₆) trong quá trình điện phân nóng chảy Al₂O₃ là:", "opts": ["Hạ nhiệt độ nóng chảy của Al₂O₃ từ ~2050 °C xuống ~950 °C và tăng độ dẫn điện.", "Tăng nhiệt độ nóng chảy của Al₂O₃.", "Làm chất khử khử Al₂O₃.", "Tạo màu đẹp cho nhôm."], "ans": 0, "exp": "Cryolite giúp hạ nhiệt độ nóng chảy tiết kiệm năng lượng, tăng độ dẫn điện và tạo lớp xỉ nổi bảo vệ Al nóng chảy."}, {"id": "b16_3_4", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 3: So sánh Pin – Điện phân & Bán phản ứng", "level": "Biết", "type": "mcq", "q": "Điểm GIỐNG NHAU giữa pin Galvani và bình điện phân là:", "opts": ["Ở anode luôn xảy ra quá trình oxi hóa, ở cathode luôn xảy ra quá trình khử.", "Anode luôn là cực âm.", "Cả hai đều tự phát sinh ra dòng điện.", "Cả hai đều dùng cầu muối."], "ans": 0, "exp": "Dù dấu cực ngược nhau, nhưng ở anode LUÔN là oxi hóa và ở cathode LUÔN là khử."}, {"id": "b16_3_5", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 3: So sánh Pin – Điện phân & Bán phản ứng", "level": "Biết", "type": "mcq", "q": "Trong bình điện phân, năng lượng được chuyển hóa theo chiều:", "opts": ["Điện năng thành hóa năng.", "Hóa năng thành điện năng.", "Cơ năng thành điện năng.", "Quang năng thành hóa năng."], "ans": 0, "exp": "Điện phân dùng dòng điện một chiều để ép phản ứng oxi hóa – khử xảy ra (điện năng → hóa năng)."}, {"id": "b16_4_1", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 4: Đúng/Sai Điện phân", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Điện phân:", "stmts": [{"text": "Trong bình điện phân, cathode là cực âm và xảy ra quá trình khử.", "ans": true, "exp": "Đúng: Ở bình điện phân, cực âm là cathode (nơi ion dương đến nhận electron)."}, {"text": "Khi điện phân dung dịch NaCl có màng ngăn, thu được kim loại Na ở cathode.", "ans": false, "exp": "Sai: Trong dung dịch nước, H₂O bị khử trước Na⁺ tạo khí H₂ và OH⁻, KHÔNG thu được Na."}, {"text": "Điện phân nóng chảy Al₂O₃ dùng để sản xuất kim loại nhôm trong công nghiệp.", "ans": true, "exp": "Đúng: Nhôm hoạt động mạnh nên sản xuất bằng điện phân nóng chảy Al₂O₃."}, {"text": "Ở điện phân dung dịch CuSO₄ (điện cực trơ), pH của dung dịch giảm dần.", "ans": true, "exp": "Đúng: Anode sinh ra H⁺ (2H₂O → O₂ + 4H⁺ + 4e) làm dung dịch có tính acid mạnh hơn nên pH giảm."}], "exp": ""}, {"id": "b16_4_2", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 4: Đúng/Sai Điện phân", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Điện phân:", "stmts": [{"text": "Khi điện phân dung dịch CuCl₂ (điện cực trơ), thu được Cu ở cathode và Cl₂ ở anode.", "ans": true, "exp": "Đúng: CuCl₂ —(đpdd)→ Cu + Cl₂↑."}, {"text": "Khi điện phân dung dịch Na₂SO₄, khối lượng dung dịch tăng dần.", "ans": false, "exp": "Sai: Thực chất là điện phân H₂O (bay hơi H₂ và O₂) nên khối lượng dung dịch GIẢM dần."}, {"text": "Trong mạ điện, vật cần mạ được nối với cực âm (cathode) của nguồn điện.", "ans": true, "exp": "Đúng: Để cation kim loại nhận e và bám thành lớp mỏng lên vật cần mạ."}, {"text": "Cryolite giúp hạ nhiệt độ nóng chảy của Al₂O₃ xuống khoảng 950 °C.", "ans": true, "exp": "Đúng: Giúp tiết kiệm rất nhiều điện năng và chi phí sản xuất."}], "exp": ""}, {"id": "b16_4_3", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 4: Đúng/Sai Điện phân", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Điện phân:", "stmts": [{"text": "Điện phân là quá trình chuyển hóa điện năng thành hóa năng.", "ans": true, "exp": "Đúng: Dùng dòng điện một chiều gây ra phản ứng oxi hóa – khử."}, {"text": "Khi điện phân nóng chảy MgCl₂, ở anode thu được kim loại Mg.", "ans": false, "exp": "Sai: Mg²⁺ là cation nên bị khử ở CATHODE (cực âm), còn anode thu được khí Cl₂."}, {"text": "Trong tinh luyện đồng bằng điện phân, anode là tấm đồng thô (bị tan dần).", "ans": true, "exp": "Đúng: Anode đồng tan ra tạo Cu²⁺, sau đó Cu²⁺ bám lên cathode tạo đồng tinh khiết."}, {"text": "Điện phân dung dịch NaCl không có màng ngăn dùng để sản xuất nước Javel.", "ans": true, "exp": "Đúng: Cl₂ phản ứng với NaOH tạo hỗn hợp NaCl + NaClO (nước Javel)."}], "exp": ""}, {"id": "b16_4_4", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 4: Đúng/Sai Điện phân", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Điện phân:", "stmts": [{"text": "Trong cả pin điện hóa và bình điện phân, anode luôn là nơi xảy ra quá trình oxi hóa.", "ans": true, "exp": "Đúng: Quy tắc bất biến: Anode = Oxi hóa, Cathode = Khử."}, {"text": "Trong bình điện phân, anode là cực âm.", "ans": false, "exp": "Sai: Trong bình điện phân, anode nối với cực DƯƠNG của nguồn điện (ngược với pin Galvani)."}, {"text": "Điện phân dung dịch AgNO₃ (điện cực trơ) thu được Ag ở cathode và O₂ ở anode.", "ans": true, "exp": "Đúng: Ag⁺ bị khử ở cathode; H₂O bị oxi hóa tạo O₂ ở anode."}, {"text": "Điện phân dung dịch KCl có màng ngăn thu được dung dịch KOH.", "ans": true, "exp": "Đúng: 2KCl + 2H₂O —(đpdd, cmn)→ 2KOH + H₂↑ + Cl₂↑."}], "exp": ""}, {"id": "b16_4_5", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 4: Đúng/Sai Điện phân", "level": "Hiểu", "type": "tf", "q": "Xét tính Đúng – Sai của các phát biểu sau về Điện phân:", "stmts": [{"text": "Cation Na⁺, K⁺, Ca²⁺, Mg²⁺, Al³⁺ không bị khử trong dung dịch nước khi điện phân.", "ans": true, "exp": "Đúng: H₂O bị khử trước các cation kim loại kiềm, kiềm thổ, nhôm."}, {"text": "Anion SO₄²⁻ và NO₃⁻ dễ dàng bị oxi hóa ở anode trong dung dịch nước.", "ans": false, "exp": "Sai: SO₄²⁻ và NO₃⁻ KHÔNG bị oxi hóa trong dung dịch nước, H₂O bị oxi hóa trước tạo O₂."}, {"text": "Khi sản xuất Al từ Al₂O₃, điện cực anode bằng than chì (C) bị ăn mòn dần.", "ans": true, "exp": "Đúng: Khí O₂ sinh ra ở anode đốt cháy than chì ở nhiệt độ cao tạo CO, CO₂."}, {"text": "Công thức Faraday tính số mol electron trao đổi là n(e) = (I × t) / 96 500.", "ans": true, "exp": "Đúng: Với I là cường độ dòng điện (A), t là thời gian (giây), F = 96 500 C/mol."}], "exp": ""}, {"id": "b16_5_1", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 5: Tính toán Faraday cơ bản", "level": "Hiểu", "type": "short", "q": "Cho dòng điện cường độ I = 5 A chạy qua bình điện phân trong thời gian t = 1930 giây. Số mol electron trao đổi là bao nhiêu? (F = 96 500)", "ans": "0.1", "exp": "n(e) = (I × t) / 96 500 = (5 × 1930) / 96 500 = 0,1 mol."}, {"id": "b16_5_2", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 5: Tính toán Faraday cơ bản", "level": "Hiểu", "type": "short", "q": "Điện phân dung dịch CuSO₄ dư với số mol electron trao đổi là 0,2 mol. Khối lượng Cu (gam) bám lên cathode là bao nhiêu? (Cu = 64)", "ans": "6.4", "exp": "Cu²⁺ + 2e → Cu ⇒ n(Cu) = 0,2 / 2 = 0,1 mol ⇒ m(Cu) = 0,1 × 64 = 6,4 gam."}, {"id": "b16_5_3", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 5: Tính toán Faraday cơ bản", "level": "Hiểu", "type": "short", "q": "Điện phân dung dịch AgNO₃ dư với số mol electron trao đổi là 0,1 mol. Khối lượng Ag (gam) thu được ở cathode là bao nhiêu? (Ag = 108)", "ans": "10.8", "exp": "Ag⁺ + 1e → Ag ⇒ n(Ag) = 0,1 mol ⇒ m(Ag) = 0,1 × 108 = 10,8 gam."}, {"id": "b16_5_4", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 5: Tính toán Faraday cơ bản", "level": "Hiểu", "type": "short", "q": "Điện phân nóng chảy hoàn toàn 11,7 gam NaCl (M = 58,5). Số mol khí Cl₂ thu được ở anode là bao nhiêu?", "ans": "0.1", "exp": "n(NaCl) = 11,7 / 58,5 = 0,2 mol. 2NaCl → 2Na + Cl₂ ⇒ n(Cl₂) = 0,1 mol."}, {"id": "b16_5_5", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 5: Tính toán Faraday cơ bản", "level": "Hiểu", "type": "short", "q": "Điện phân nóng chảy hoàn toàn 102 kg Al₂O₃ (M = 102) với hiệu suất 100%. Khối lượng Al (kg) thu được là bao nhiêu? (Al = 27)", "ans": "54", "exp": "Al₂O₃ → 2Al + 1,5O₂. 102 kg Al₂O₃ (1 kmol) tạo 2 kmol Al = 2 × 27 = 54 kg."}, {"id": "b16_6_1", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 6: Bài toán điện phân (I, t & hiệu suất)", "level": "Vận dụng", "type": "essay", "q": "Điện phân dung dịch CuSO₄ dư với dòng điện I = 2 A trong thời gian 9650 giây. Tính khối lượng Cu (gam) thu được ở cathode (Cu = 64).", "hint": "Bước 1: n(e) = (2 × 9650) / 96 500 = 0,2 mol. Bước 2: n(Cu) = n(e) / 2.", "ans": "6.4", "exp": "n(e) = 0,2 mol ⇒ n(Cu) = 0,1 mol ⇒ m(Cu) = 0,1 × 64 = 6,4 gam."}, {"id": "b16_6_2", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 6: Bài toán điện phân (I, t & hiệu suất)", "level": "Vận dụng", "type": "essay", "q": "Điện phân dung dịch AgNO₃ dư với dòng điện I = 5 A trong thời gian 3860 giây. Tính khối lượng Ag (gam) bám trên cathode (Ag = 108).", "hint": "n(e) = (5 × 3860) / 96 500 = 0,2 mol. Vì Ag⁺ nhận 1e nên n(Ag) = n(e).", "ans": "21.6", "exp": "n(e) = 0,2 mol ⇒ n(Ag) = 0,2 mol ⇒ m(Ag) = 0,2 × 108 = 21,6 gam."}, {"id": "b16_6_3", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 6: Bài toán điện phân (I, t & hiệu suất)", "level": "Vận dụng", "type": "essay", "q": "Điện phân dung dịch CuCl₂ dư với dòng điện I = 10 A trong 1930 giây. Tính thể tích khí Cl₂ (lít, ở đkc 24,79 L/mol) thu được ở anode (làm tròn 2 chữ số thập phân).", "hint": "n(e) = (10 × 1930)/96 500 = 0,2 mol ⇒ n(Cl₂) = 0,1 mol ⇒ V = 0,1 × 24,79.", "ans": "2.48", "exp": "n(Cl₂) = 0,1 mol ⇒ V(Cl₂) = 0,1 × 24,79 = 2,479 ≈ 2,48 lít."}, {"id": "b16_6_4", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 6: Bài toán điện phân (I, t & hiệu suất)", "level": "Vận dụng", "type": "essay", "q": "Điện phân nóng chảy 204 kg Al₂O₃ với hiệu suất 80%. Tính khối lượng Al (kg) thu được.", "hint": "Theo lí thuyết: 102 kg Al₂O₃ tạo 54 kg Al, vậy 204 kg tạo 108 kg Al. Nhân thêm hiệu suất 80%.", "ans": "86.4", "exp": "m(Al) = 108 × 80% = 86,4 kg."}, {"id": "b16_6_5", "lesson": "b16", "lessonName": "Bài 16", "topic": "Dạng 6: Bài toán điện phân (I, t & hiệu suất)", "level": "Vận dụng", "type": "essay", "q": "Điện phân dung dịch CuSO₄ dư đến khi ở cathode thu được 3,2 gam Cu (Cu = 64) thì dừng lại. Tính số mol khí O₂ thoát ra ở anode.", "hint": "n(Cu) = 3,2 / 64 = 0,05 mol ⇒ n(e) = 0,1 mol. Anode: 4e tạo 1 O₂ ⇒ n(O₂) = n(e) / 4.", "ans": "0.025", "exp": "n(e) = 0,1 mol ⇒ n(O₂) = 0,1 / 4 = 0,025 mol."}];
+
+/* ============================================================================
+ * BỘ SINH CÂU HỎI ĐỘNG KHÔNG TRÙNG LẶP CHO CẢ 4 BÀI (HÓA 12)
+ * ============================================================================ */
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function buildMcqOptions(ans, extras, suffix = '') {
+  const s = new Set([ans]);
+  extras.forEach(v => { if (s.size < 4) s.add(v); });
+  let step = 1;
+  while (s.size < 4) { s.add(Number((ans + step).toFixed(2))); step = step > 0 ? -step : -step + 1; }
+  const arr = [...s].sort(() => Math.random() - 0.5);
+  return { opts: arr.map(v => `${String(v).replace('.', ',')}${suffix}`), ansIdx: arr.indexOf(ans) };
+}
+
+function genDynamicForLesson(lessonId, prefLevel, uid) {
+  if (lessonId === 'b12') {
+    const polys = [
+      { name: 'polyethylene (PE)', m0: 28 },
+      { name: 'polypropylene (PP)', m0: 42 },
+      { name: 'poly(vinyl chloride) (PVC)', m0: 62.5 },
+      { name: 'polystyrene (PS)', m0: 104 }
+    ];
+    const p = pick(polys);
+    if (prefLevel === 'Vận dụng') {
+      const mMono = randInt(2, 8) * 20;
+      const h = pick([60, 75, 80, 85, 90]);
+      const ans = Number((mMono * h / 100).toFixed(2));
+      return { id: `dyn_b12_${uid}`, lesson: 'b12', lessonName: 'Bài 12', topic: 'Tính khối lượng polymer theo hiệu suất (Sinh mới)', level: 'Vận dụng', type: 'short', dynamic: true,
+        sig: `b12_h_${p.m0}_${mMono}_${h}`,
+        q: `Trùng hợp ${mMono} kg monomer để tạo ${p.name} với hiệu suất ${h}%. Tính khối lượng polymer (kg) thu được.`,
+        ans: String(ans), exp: `m(polymer) = ${mMono} × ${h}% = ${String(ans).replace('.', ',')} kg.` };
+    }
+    const n = randInt(2, 12) * 100;
+    const M = p.m0 * n;
+    const { opts, ansIdx } = buildMcqOptions(n, [n + 100, Math.max(50, n - 100), n * 2]);
+    return { id: `dyn_b12_${uid}`, lesson: 'b12', lessonName: 'Bài 12', topic: 'Tính hệ số polymer hóa n (Sinh mới)', level: prefLevel === 'Biết' ? 'Biết' : 'Hiểu', type: 'mcq', dynamic: true,
+      sig: `b12_n_${p.m0}_${n}`,
+      q: `Một đoạn mạch ${p.name} có phân tử khối là ${M.toLocaleString('vi-VN')} amu (M mắt xích = ${String(p.m0).replace('.', ',')}). Hệ số polymer hóa n là:`,
+      opts, ans: ansIdx, exp: `n = ${M} / ${String(p.m0).replace('.', ',')} = ${n}.` };
+  }
+
+  if (lessonId === 'b13') {
+    const mats = [
+      { name: 'cao su thiên nhiên (M₀ = 68)', m0: 68 },
+      { name: 'tơ nitron (M₀ = 53)', m0: 53 },
+      { name: 'cao su buna (M₀ = 54)', m0: 54 }
+    ];
+    const m = pick(mats);
+    if (prefLevel === 'Vận dụng') {
+      const mIn = randInt(2, 6) * 20;
+      const h = pick([70, 75, 80, 90]);
+      const ans = Number((mIn * h / 100).toFixed(2));
+      return { id: `dyn_b13_${uid}`, lesson: 'b13', lessonName: 'Bài 13', topic: 'Hiệu suất tổng hợp vật liệu polymer (Sinh mới)', level: 'Vận dụng', type: 'short', dynamic: true,
+        sig: `b13_h_${m.m0}_${mIn}_${h}`,
+        q: `Trùng hợp ${mIn} kg monomer tương ứng để tạo ${m.name} với hiệu suất ${h}%. Khối lượng sản phẩm (kg) thu được là bao nhiêu?`,
+        ans: String(ans), exp: `m = ${mIn} × ${h}% = ${String(ans).replace('.', ',')} kg.` };
+    }
+    const n = randInt(3, 10) * 100;
+    const M = m.m0 * n;
+    const { opts, ansIdx } = buildMcqOptions(n, [n + 200, n - 100, n / 2]);
+    return { id: `dyn_b13_${uid}`, lesson: 'b13', lessonName: 'Bài 13', topic: 'Tính số mắt xích vật liệu polymer (Sinh mới)', level: prefLevel === 'Biết' ? 'Biết' : 'Hiểu', type: 'mcq', dynamic: true,
+      sig: `b13_n_${m.m0}_${n}`,
+      q: `Một đoạn mạch ${m.name} có phân tử khối ${M.toLocaleString('vi-VN')} amu. Số mắt xích trong đoạn mạch này là:`,
+      opts, ans: ansIdx, exp: `n = ${M} / ${m.m0} = ${n} mắt xích.` };
+  }
+
+  if (lessonId === 'b15') {
+    const pairs = [
+      { sym: 'Mg²⁺/Mg', e: -2.36 }, { sym: 'Al³⁺/Al', e: -1.66 }, { sym: 'Zn²⁺/Zn', e: -0.76 },
+      { sym: 'Fe²⁺/Fe', e: -0.44 }, { sym: 'Ni²⁺/Ni', e: -0.26 }, { sym: 'Cu²⁺/Cu', e: 0.34 }, { sym: 'Ag⁺/Ag', e: 0.80 }
+    ];
+    let i1 = randInt(0, pairs.length - 2);
+    let i2 = randInt(i1 + 1, pairs.length - 1);
+    const p1 = pairs[i1], p2 = pairs[i2];
+    const epin = Number((p2.e - p1.e).toFixed(2));
+    if (prefLevel === 'Vận dụng') {
+      return { id: `dyn_b15_${uid}`, lesson: 'b15', lessonName: 'Bài 15', topic: 'Tính E°pin chuẩn (Sinh mới)', level: 'Vận dụng', type: 'short', dynamic: true,
+        sig: `b15_ep_${i1}_${i2}`,
+        q: `Cho E°(${p1.sym}) = ${String(p1.e).replace('.', ',')} V và E°(${p2.sym}) = ${String(p2.e).replace('.', ',')} V. Tính sức điện động chuẩn E°pin (V) của pin tạo bởi hai cặp trên.`,
+        ans: String(epin), exp: `E°pin = E°cathode − E°anode = ${String(p2.e).replace('.', ',')} − (${String(p1.e).replace('.', ',')}) = ${String(epin).replace('.', ',')} V.` };
+    }
+    const { opts, ansIdx } = buildMcqOptions(epin, [Number(Math.abs(p2.e + p1.e).toFixed(2)), Number((epin + 0.2).toFixed(2)), Number((epin + 0.5).toFixed(2))], ' V');
+    return { id: `dyn_b15_${uid}`, lesson: 'b15', lessonName: 'Bài 15', topic: 'Tính sức điện động chuẩn E°pin (Sinh mới)', level: prefLevel === 'Biết' ? 'Biết' : 'Hiểu', type: 'mcq', dynamic: true,
+      sig: `b15_mcq_${i1}_${i2}`,
+      q: `Cho E°(${p1.sym}) = ${String(p1.e).replace('.', ',')} V và E°(${p2.sym}) = ${String(p2.e).replace('.', ',')} V. Sức điện động chuẩn của pin Galvani tạo bởi hai cặp này là:`,
+      opts, ans: ansIdx, exp: `E°pin = ${String(p2.e).replace('.', ',')} − (${String(p1.e).replace('.', ',')}) = ${String(epin).replace('.', ',')} V.` };
+  }
+
+  // b16
+  const metals = [
+    { name: 'Cu', M: 64, n: 2, salt: 'CuSO₄' },
+    { name: 'Ag', M: 108, n: 1, salt: 'AgNO₃' }
+  ];
+  const mt = pick(metals);
+  const ne = pick([0.05, 0.1, 0.2, 0.4]);
+  const I = pick([2, 5, 10]);
+  const t = Math.round((ne * 96500) / I);
+  const ans = Number(((ne / mt.n) * mt.M).toFixed(2));
+  if (prefLevel === 'Vận dụng') {
+    return { id: `dyn_b16_${uid}`, lesson: 'b16', lessonName: 'Bài 16', topic: 'Tính khối lượng kim loại điện phân (Sinh mới)', level: 'Vận dụng', type: 'short', dynamic: true,
+      sig: `b16_far_${mt.name}_${I}_${t}`,
+      q: `Điện phân dung dịch ${mt.salt} dư với dòng điện I = ${I} A trong thời gian t = ${t} giây (F = 96 500). Tính khối lượng ${mt.name} (gam) bám lên cathode (M(${mt.name}) = ${mt.M}).`,
+      ans: String(ans), exp: `n(e) = (${I} × ${t}) / 96 500 = ${String(ne).replace('.', ',')} mol ⇒ n(${mt.name}) = ${String(ne/mt.n).replace('.', ',')} mol ⇒ m = ${String(ans).replace('.', ',')} gam.` };
+  }
+  const { opts, ansIdx } = buildMcqOptions(ans, [Number((ans * 2).toFixed(2)), Number((ans / 2).toFixed(2)), Number((ans + 3.2).toFixed(2))], ' g');
+  return { id: `dyn_b16_${uid}`, lesson: 'b16', lessonName: 'Bài 16', topic: 'Tính khối lượng điện phân Faraday (Sinh mới)', level: prefLevel === 'Biết' ? 'Biết' : 'Hiểu', type: 'mcq', dynamic: true,
+    sig: `b16_mcq_${mt.name}_${ne}`,
+    q: `Điện phân dung dịch ${mt.salt} dư với tổng số mol electron trao đổi là ${String(ne).replace('.', ',')} mol. Khối lượng ${mt.name} (M = ${mt.M}) bám ở cathode là:`,
+    opts, ans: ansIdx, exp: `n(${mt.name}) = ${String(ne).replace('.', ',')} / ${mt.n} = ${String(ne/mt.n).replace('.', ',')} mol ⇒ m = ${String(ans).replace('.', ',')} g.` };
+}
+
+function genUniqueDynamic(lessonId, prefLevel, usedSet, uid) {
+  for (let attempt = 0; attempt < 25; attempt++) {
+    const q = genDynamicForLesson(lessonId, prefLevel, `${uid}_${attempt}`);
+    if (!usedSet.has(q.sig) && !appState.seenSigs.includes(q.sig)) {
+      usedSet.add(q.sig);
+      return q;
+    }
+  }
+  const fb = genDynamicForLesson(lessonId, prefLevel, `${uid}_fb`);
+  usedSet.add(fb.sig);
+  return fb;
+}
+
+/* ============================================================================
+ * PROFILE HỌC SINH & SIDEBAR
+ * ============================================================================ */
+function updateStudentBadge() {
+  const btn = document.getElementById('studentBadgeBtn');
+  if (appState.studentName) {
+    btn.textContent = `👤 ${appState.studentName} – Lớp ${appState.className} (Đổi)`;
+  } else {
+    btn.textContent = '👤 Chưa nhập tên học sinh (Bấm để nhập)';
+  }
+}
+
+function openProfileModal() {
+  document.getElementById('inputStudentName').value = appState.studentName || '';
+  const sel = document.getElementById('selectStudentClass');
+  const presets = ['12A1','12A2','12A3','12A4','12A5','12A6','12A7','12A8','12A9','12A10'];
+  if (presets.includes(appState.className)) {
+    sel.value = appState.className;
+    document.getElementById('customClassWrap').style.display = 'none';
+  } else if (appState.className) {
+    sel.value = 'OTHER';
+    document.getElementById('customClassWrap').style.display = 'block';
+    document.getElementById('inputCustomClass').value = appState.className;
+  }
+  document.getElementById('profileModal').classList.add('show');
+}
+function closeProfileModal() { document.getElementById('profileModal').classList.remove('show'); }
+function toggleCustomClassInput() {
+  const isOther = document.getElementById('selectStudentClass').value === 'OTHER';
+  document.getElementById('customClassWrap').style.display = isOther ? 'block' : 'none';
+}
+function saveProfile() {
+  const name = document.getElementById('inputStudentName').value.trim();
+  const sel = document.getElementById('selectStudentClass').value;
+  const cls = sel === 'OTHER' ? document.getElementById('inputCustomClass').value.trim().toUpperCase() : sel;
+  if (!name) { showToast('⚠️ Em hãy nhập Họ và tên nhé!'); return; }
+  if (!cls) { showToast('⚠️ Em hãy nhập tên lớp nhé!'); return; }
+  appState.studentName = name;
+  appState.className = cls;
+  saveState();
+  closeProfileModal();
+  showToast(`👋 Chào ${name} (Lớp ${cls})! Chúc em học thật tốt nhé!`);
+}
+
+function toggleMobileSidebar() { document.getElementById('leftSidebar').classList.toggle('open-mobile'); }
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.side-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('leftSidebar').classList.remove('open-mobile');
+  if (tabId === 'mistakes') initMistakeRunner();
+  if (tabId === 'exam') renderExamHistory();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateDashboardStats() {
+  const staticDone = PRACTICE_BANK.filter(q => appState.doneIds[q.id]).length;
+  document.getElementById('statDone').textContent = `${staticDone} / ${PRACTICE_BANK.length}`;
+  const unresolved = Object.values(appState.mistakes).filter(m => !m.resolved).length;
+  document.getElementById('statMistakes').textContent = unresolved;
+  document.getElementById('navMistakeBadge').textContent = unresolved;
+  const exams = appState.examHistory || [];
+  document.getElementById('statExams').textContent = exams.length;
+  document.getElementById('statBest').textContent = exams.length
+    ? Math.max(...exams.map(e => Number(e.score || 0))).toFixed(2) + ' đ' : '—';
+}
+
+/* ============================================================================
+ * TAB 1: LÝ THUYẾT PHÂN CHIA THEO BÀI + CÔNG CỤ HÓA 12 + FLASHCARDS
+ * ============================================================================ */
+let currentTheoryId = 'b12';
+let currentTheorySubTab = 'knowledge';
+let flashcardScope = 'lesson';
+let activeFlashcards = [];
+let fcIdx = 0;
+
+function toggleAccordion(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+
+function initTheory() {
+  document.getElementById('theoryLessonChips').innerHTML = LESSONS.map(l =>
+    `<button type="button" class="chip ${l.id === currentTheoryId ? 'active' : ''}" onclick="selectTheory('${l.id}')">${l.short}</button>`
+  ).join('');
+  renderTheoryContent();
+  // Auto-select matching chemistry tool
+  if (currentTheoryId === 'b12' || currentTheoryId === 'b13') switchChemTool('poly');
+  else if (currentTheoryId === 'b15') switchChemTool('pin');
+  else switchChemTool('elec');
+  refreshFlashcardDeck();
+  initQuickQuiz();
+}
+
+function selectTheory(id) { currentTheoryId = id; initTheory(); }
+function switchTheorySubTab(subId, btn) {
+  currentTheorySubTab = subId;
+  document.querySelectorAll('.theory-subpanel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.theory-subtab-btn').forEach(b => b.classList.remove('active'));
+  const t = document.getElementById('th-sub-' + subId);
+  if (t) t.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function renderTheoryContent() {
+  const l = LESSONS.find(x => x.id === currentTheoryId);
+  document.getElementById('theoryLessonTitle').textContent = l.title;
+  document.getElementById('theoryChapterBadge').textContent = l.chapter;
+  document.getElementById('theoryLessonContent').innerHTML = `
+    <div class="acc-item sub-theory-acc open" id="sub-svg-${l.id}">
+      <button type="button" class="acc-header" onclick="toggleAccordion('sub-svg-${l.id}')"><span>🎨 Sơ đồ trực quan SVG</span><span class="acc-arrow">▼</span></button>
+      <div class="acc-body"><div class="svg-wrap">${l.svg}</div></div>
+    </div>
+    ${l.blocks.map((b, i) => `
+      <div class="acc-item sub-theory-acc" id="sub-blk-${l.id}-${i}">
+        <button type="button" class="acc-header" onclick="toggleAccordion('sub-blk-${l.id}-${i}')"><span>📌 ${b.h}</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body"><div class="formula-box"><ul>${b.items.map(it => `<li>${it}</li>`).join('')}</ul></div></div>
+      </div>`).join('')}
+    <div class="acc-item sub-theory-acc warn-acc" id="sub-warn-${l.id}">
+      <button type="button" class="acc-header" onclick="toggleAccordion('sub-warn-${l.id}')"><span>⚠️ Lưu ý hay sai (Bấm để xem mẹo tránh mất điểm)</span><span class="acc-arrow">▼</span></button>
+      <div class="acc-body"><div class="warn-box"><p style="font-size:0.94rem;">${l.warning}</p></div></div>
+    </div>`;
+}
+function expandAllTheorySubs(openState) {
+  document.querySelectorAll('.sub-theory-acc').forEach(el => el.classList.toggle('open', openState));
+}
+
+// Công cụ tính nhanh Hóa 12
+function switchChemTool(t) {
+  document.getElementById('chemToolPoly').style.display = t === 'poly' ? 'block' : 'none';
+  document.getElementById('chemToolPin').style.display = t === 'pin' ? 'block' : 'none';
+  document.getElementById('chemToolElec').style.display = t === 'elec' ? 'block' : 'none';
+  document.getElementById('toolBtnPoly').classList.toggle('active', t === 'poly');
+  document.getElementById('toolBtnPin').classList.toggle('active', t === 'pin');
+  document.getElementById('toolBtnElec').classList.toggle('active', t === 'elec');
+  if (t === 'poly') calcPolymerTool();
+  if (t === 'pin') calcPinTool();
+  if (t === 'elec') calcElecTool();
+}
+
+function calcPolymerTool() {
+  const m0 = parseFloat(document.getElementById('polySelect').value) || 28;
+  const M = parseFloat(document.getElementById('polyM').value) || 0;
+  const n = Math.round(M / m0);
+  document.getElementById('polyToolOut').innerHTML = `<strong>Kết quả:</strong> Hệ số polymer hóa <strong>n = ${M.toLocaleString('vi-VN')} / ${String(m0).replace('.', ',')} ≈ ${n.toLocaleString('vi-VN')}</strong> mắt xích.`;
+}
+
+function calcPinTool() {
+  const [e1s, name1] = document.getElementById('pinE1').value.split('|');
+  const [e2s, name2] = document.getElementById('pinE2').value.split('|');
+  const e1 = parseFloat(e1s), e2 = parseFloat(e2s);
+  if (e1 === e2) {
+    document.getElementById('pinToolOut').innerHTML = '⚠️ Hãy chọn 2 cặp oxi hóa – khử KHÁC nhau để tạo thành pin Galvani!';
+    return;
+  }
+  const anode = e1 < e2 ? { e: e1, name: name1 } : { e: e2, name: name2 };
+  const cathode = e1 < e2 ? { e: e2, name: name2 } : { e: e1, name: name1 };
+  const epin = (cathode.e - anode.e).toFixed(2).replace('.', ',');
+  document.getElementById('pinToolOut').innerHTML = `
+    <strong>Anode (Cực âm – Oxi hóa):</strong> ${anode.name} (E° = ${String(anode.e).replace('.', ',')} V)<br>
+    <strong>Cathode (Cực dương – Khử):</strong> ${cathode.name} (E° = ${String(cathode.e).replace('.', ',')} V)<br>
+    <strong>Sức điện động chuẩn:</strong> E°pin = ${String(cathode.e).replace('.', ',')} − (${String(anode.e).replace('.', ',')}) = <strong>${epin} V</strong>`;
+}
+
+function calcElecTool() {
+  const [Ms, ns, sym] = document.getElementById('elecMetal').value.split('|');
+  const M = parseFloat(Ms), n = parseFloat(ns);
+  const I = parseFloat(document.getElementById('elecI').value) || 0;
+  const t = parseFloat(document.getElementById('elecT').value) || 0;
+  const ne = (I * t) / 96500;
+  const nMetal = ne / n;
+  const m = nMetal * M;
+  document.getElementById('elecToolOut').innerHTML = `
+    <strong>Bước 1:</strong> n(e) = (${I} × ${t}) / 96 500 = <strong>${ne.toFixed(4).replace('.', ',')} mol</strong><br>
+    <strong>Bước 2:</strong> n(${sym}) = n(e) / ${n} = <strong>${nMetal.toFixed(4).replace('.', ',')} mol</strong><br>
+    <strong>Bước 3:</strong> Khối lượng ${sym} bám trên cathode: m = <strong>${m.toFixed(2).replace('.', ',')} gam</strong>`;
+}
+
+// Flashcards
+function setFlashcardScope(scope) {
+  flashcardScope = scope;
+  document.getElementById('fcScopeLessonBtn').classList.toggle('active', scope === 'lesson');
+  document.getElementById('fcScopeAllBtn').classList.toggle('active', scope === 'all');
+  refreshFlashcardDeck();
+}
+function refreshFlashcardDeck() {
+  const l = LESSONS.find(x => x.id === currentTheoryId);
+  activeFlashcards = flashcardScope === 'lesson' ? FLASHCARDS.filter(c => c.tag === l.short) : [...FLASHCARDS];
+  if (!activeFlashcards.length) activeFlashcards = [...FLASHCARDS];
+  fcIdx = 0; renderFlashcard();
+}
+function renderFlashcard() {
+  if (!activeFlashcards.length) return;
+  const c = activeFlashcards[fcIdx];
+  document.getElementById('fcCard').classList.remove('flipped');
+  document.getElementById('fcTagFront').textContent = c.tag;
+  document.getElementById('fcFrontText').innerHTML = c.q;
+  document.getElementById('fcBackText').innerHTML = c.a;
+  document.getElementById('fcCounter').textContent = `Thẻ ${fcIdx + 1} / ${activeFlashcards.length}`;
+}
+function flipFlashcard() { document.getElementById('fcCard').classList.toggle('flipped'); }
+function nextFlashcard() { fcIdx = (fcIdx + 1) % activeFlashcards.length; renderFlashcard(); }
+function prevFlashcard() { fcIdx = (fcIdx - 1 + activeFlashcards.length) % activeFlashcards.length; renderFlashcard(); }
+function shuffleFlashcards() { activeFlashcards.sort(() => Math.random() - 0.5); fcIdx = 0; renderFlashcard(); showToast('🔀 Đã trộn thẻ ghi nhớ!'); }
+
+/* ============================================================================
+ * BỘ MÁY LÀM TỪNG CÂU – NHẬN PHẢN HỒI NGAY (BÔI ĐỎ & CHỈ GIẢI THÍCH Ý SAI)
+ * ============================================================================ */
+const runners = {
+  qq: { list: [], idx: 0, answers: {}, checked: {}, containerId: 'quickQuizRunner', aiBoxId: 'quickQuizAiBox', actType: 'Kiểm tra nhanh lý thuyết', label: '' },
+  pr: { list: [], idx: 0, answers: {}, checked: {}, containerId: 'practiceRunner', aiBoxId: 'practiceAiBox', actType: 'Luyện tập từng bài', label: '' },
+  mk: { list: [], idx: 0, answers: {}, checked: {}, containerId: 'mistakeRunner', aiBoxId: null, actType: 'Luyện lại câu sai', label: 'Sổ tay lỗi sai' }
+};
+
+function checkOneQuestion(q, userVal) {
+  if (q.type === 'mcq') return { ok: userVal === q.ans, userStr: userVal != null ? q.opts[userVal] : 'Chưa chọn', correctStr: q.opts[q.ans] };
+  if (q.type === 'tf') {
+    const uObj = userVal || {};
+    let rightSub = 0;
+    q.stmts.forEach((st, i) => { if (uObj[i] === st.ans) rightSub++; });
+    return { ok: rightSub === q.stmts.length, userStr: `Đúng ${rightSub}/${q.stmts.length} ý`, correctStr: q.stmts.map(s => s.ans ? 'Đ' : 'S').join('-') };
+  }
+  const uNorm = normalizeAnswer(userVal), aNorm = normalizeAnswer(q.ans);
+  const uNum = parseFloat(uNorm), aNum = parseFloat(aNorm);
+  const isNumMatch = !isNaN(uNum) && !isNaN(aNum) && Math.abs(uNum - aNum) < 0.02;
+  return { ok: (uNorm !== '' && (uNorm === aNorm || isNumMatch)), userStr: userVal || 'Chưa nhập', correctStr: String(q.ans).replace('.', ',') };
+}
+
+function recordMistake(q, userStr, correctStr) {
+  const prev = appState.mistakes[q.id];
+  const entry = {
+    id: q.id, lesson: q.lessonName || 'Hóa 12', topic: q.topic || 'Chung', level: q.level || 'Biết',
+    questionText: q.q, userAnswer: String(userStr || ''), correctAnswer: String(correctStr || ''),
+    wrongCount: prev ? (prev.wrongCount + 1) : 1, resolved: false, qObj: q
+  };
+  appState.mistakes[q.id] = entry;
+  return entry;
+}
+
+function buildTfWrongOnlyExplain(q, userVal) {
+  const abcd = ['a)', 'b)', 'c)', 'd)'];
+  const uObj = userVal || {};
+  const wrongItems = [];
+  q.stmts.forEach((st, si) => {
+    if (uObj[si] !== st.ans) {
+      const detail = st.exp || `Đáp án đúng là ${st.ans ? 'Đúng' : 'Sai'}.`;
+      wrongItems.push(`<div style="margin-top:4px;color:#9f1239;">• <strong>Ý ${abcd[si]}</strong> ${detail}</div>`);
+    }
+  });
+  return wrongItems.join('');
+}
+
+function renderRunner(key) {
+  const r = runners[key];
+  const box = document.getElementById(r.containerId);
+  if (!r.list.length) {
+    box.innerHTML = key === 'pr' ? '<div class="warn-box">Không có câu hỏi nào khớp bộ lọc này. Em chọn lại "Tất cả mức độ" nhé!</div>' : '';
+    return;
+  }
+  if (r.idx >= r.list.length) r.idx = r.list.length - 1;
+  const q = r.list[r.idx];
+  const isChecked = r.checked[q.id] !== undefined;
+  const res = r.checked[q.id];
+  const userVal = r.answers[q.id];
+  const doneCount = Object.keys(r.checked).length;
+  const rightCount = Object.values(r.checked).filter(x => x.ok).length;
+  const lvlClass = q.level === 'Biết' ? 'lvl-cb' : (q.level === 'Hiểu' ? 'lvl-kha' : 'lvl-nc');
+
+  let body = '';
+  if (q.type === 'mcq') {
+    const letters = ['A', 'B', 'C', 'D'];
+    body = `<div class="options-list">${q.opts.map((opt, oi) => {
+      let cls = 'opt-item';
+      if (isChecked) { if (oi === q.ans) cls += ' opt-right'; else if (userVal === oi) cls += ' opt-wrong'; }
+      else if (userVal === oi) cls += ' selected';
+      return `<button type="button" class="${cls}" ${isChecked ? 'disabled' : ''} onclick="runnerSelectMcq('${key}', ${oi})"><strong>${letters[oi]}.</strong> <span>${opt}</span></button>`;
+    }).join('')}</div>`;
+  } else if (q.type === 'tf') {
+    const abcd = ['a)', 'b)', 'c)', 'd)'], uObj = userVal || {};
+    body = `<div>${q.stmts.map((st, si) => {
+      let rowCls = 'tf-row', statusBadge = '';
+      if (isChecked) {
+        const isRightStmt = (uObj[si] === st.ans);
+        rowCls += isRightStmt ? ' tf-row-right' : ' tf-row-wrong';
+        statusBadge = isRightStmt
+          ? `<span class="tf-status-badge tf-badge-ok">✓ Đúng</span>`
+          : `<span class="tf-status-badge tf-badge-bad">✗ Sai (Đáp án: ${st.ans ? 'Đúng' : 'Sai'})</span>`;
+      }
+      return `<div class="${rowCls}"><span><strong>${abcd[si]}</strong> ${st.text}${statusBadge}</span>
+        <div class="tf-btns">
+          <button type="button" class="tf-btn ${uObj[si]===true?'active-t':''}" ${isChecked?'disabled':''} onclick="runnerSelectTf('${key}',${si},true)">Đúng</button>
+          <button type="button" class="tf-btn ${uObj[si]===false?'active-f':''}" ${isChecked?'disabled':''} onclick="runnerSelectTf('${key}',${si},false)">Sai</button>
+        </div></div>`;
+    }).join('')}</div>`;
+  } else {
+    body = `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <input type="text" class="text-input" value="${(userVal || '').replace(/"/g, '&quot;')}" ${isChecked?'disabled':''}
+        placeholder="Nhập đáp số của em..." oninput="runnerInputShort('${key}', this.value)"
+        onkeydown="if(event.key==='Enter') runnerCheckCurrent('${key}')" style="min-width:220px;">
+      ${q.hint ? `<button type="button" class="btn btn-outline btn-sm" onclick="toggleHint('rn-${key}-${q.id}')">💡 Gợi ý từng bước</button>` : ''}
+    </div>
+    ${q.hint ? `<div id="hint-rn-${key}-${q.id}" style="display:none;margin-top:8px;padding:10px;background:var(--amber-100);border-radius:10px;font-size:0.9rem;"><strong>Gợi ý:</strong> ${q.hint}</div>` : ''}`;
+  }
+
+  let fbHtml = '';
+  if (isChecked) {
+    if (q.type === 'tf') {
+      const tfDetail = buildTfWrongOnlyExplain(q, userVal);
+      fbHtml = res.ok
+        ? `<div class="instant-fb show fb-ok"><div style="font-weight:800;">🎉 Chính xác cả 4 ý! Làm tốt lắm!</div></div>`
+        : `<div class="instant-fb show fb-bad"><div style="font-weight:800;margin-bottom:6px;">❌ Em làm chưa đúng ở các ý bôi đỏ bên trên:</div><div><strong>Lời giải chi tiết (chỉ các ý sai):</strong>${tfDetail}</div><div style="margin-top:6px;font-size:0.83rem;">📌 Đã tự động lưu câu này vào <strong>Sổ tay lỗi sai</strong> để em luyện lại!</div></div>`;
+    } else {
+      const praiseBiết = q.level === 'Biết' ? '🎉 Chính xác! Em đã nắm rất chắc kiến thức nền tảng!' : '🎉 Chính xác! Tuyệt vời lắm!';
+      fbHtml = res.ok
+        ? `<div class="instant-fb show fb-ok"><div style="font-weight:800;margin-bottom:4px;">${praiseBiết}</div><div><strong>Giải thích:</strong> ${q.exp}</div></div>`
+        : `<div class="instant-fb show fb-bad"><div style="font-weight:800;margin-bottom:4px;">❌ Chưa đúng rồi! (Đáp án đúng: ${res.correctStr})</div><div><strong>Lời giải chi tiết:</strong> ${q.exp}</div><div style="margin-top:5px;font-size:0.83rem;">📌 Đã lưu vào <strong>Sổ tay lỗi sai</strong> để em ôn lại!</div></div>`;
+    }
+  }
+
+  const allChecked = doneCount === r.list.length;
+  box.innerHTML = `
+    <div class="runner-progress">
+      <div style="font-weight:800;font-size:0.9rem;color:var(--teal-900);">
+        Câu ${r.idx + 1} / ${r.list.length} &nbsp;•&nbsp; Đã kiểm tra: ${doneCount}/${r.list.length} (Đúng ${rightCount})
+      </div>
+      <div class="dot-nav">
+        ${r.list.map((item, i) => {
+          const st = r.checked[item.id];
+          let cls = 'dot-btn' + (i === r.idx ? ' current' : '');
+          if (st) cls += st.ok ? ' ok' : ' bad';
+          return `<button type="button" class="${cls}" onclick="runnerGo('${key}', ${i})">${i + 1}</button>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="q-card ${isChecked ? (res.ok ? 'correct' : 'wrong') : ''}">
+      <div class="q-meta">
+        <span class="tag-lvl ${lvlClass}">Mức độ: ${q.level}</span>
+        <span class="tag-topic">${q.lessonName} • ${q.topic}</span>
+        ${q.dynamic ? '<span class="tag-dyn">✨ Câu sinh mới</span>' : ''}
+      </div>
+      <div class="q-text">Câu ${r.idx + 1}. ${q.q}</div>
+      ${body}
+      ${fbHtml}
+      <div class="runner-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" ${r.idx===0?'disabled':''} onclick="runnerGo('${key}', ${r.idx - 1})">⬅️ Câu trước</button>
+          ${!isChecked
+            ? `<button type="button" class="btn btn-coral" onclick="runnerCheckCurrent('${key}')">✅ Kiểm tra câu này</button>`
+            : (r.idx < r.list.length - 1 ? `<button type="button" class="btn btn-primary" onclick="runnerGo('${key}', ${r.idx + 1})">Câu tiếp theo ➡️</button>` : '')}
+        </div>
+        ${r.aiBoxId ? `<button type="button" class="btn btn-outline btn-sm" onclick="runnerFinishAndSync('${key}')">${allChecked ? '🤖 Xem nhận xét AI & Gửi điểm' : '📤 Tổng kết & Gửi điểm'}</button>` : ''}
+      </div>
+    </div>`;
+}
+
+function toggleHint(key) { const el = document.getElementById('hint-' + key); if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none'; }
+function runnerGo(key, newIdx) { runners[key].idx = newIdx; renderRunner(key); }
+function runnerSelectMcq(key, oi) { runners[key].answers[runners[key].list[runners[key].idx].id] = oi; runnerCheckCurrent(key); }
+function runnerSelectTf(key, si, val) {
+  const r = runners[key], q = r.list[r.idx];
+  if (!r.answers[q.id]) r.answers[q.id] = {};
+  r.answers[q.id][si] = val;
+  renderRunner(key);
+}
+function runnerInputShort(key, val) { runners[key].answers[runners[key].list[runners[key].idx].id] = val; }
+
+function runnerCheckCurrent(key) {
+  const r = runners[key], q = r.list[r.idx], userVal = r.answers[q.id];
+  if (q.type === 'mcq' && userVal === undefined) { showToast('⚠️ Em hãy chọn 1 đáp án nhé!'); return; }
+  if (q.type === 'tf' && (!userVal || Object.keys(userVal).length < q.stmts.length)) { showToast('⚠️ Em chọn đủ Đúng/Sai cho cả 4 ý a, b, c, d rồi bấm Kiểm tra nhé!'); return; }
+  if ((q.type === 'short' || q.type === 'essay') && !String(userVal || '').trim()) { showToast('⚠️ Em nhập đáp số trước khi kiểm tra nhé!'); return; }
+
+  const res = checkOneQuestion(q, userVal);
+  r.checked[q.id] = res;
+  if (res.ok) {
+    appState.doneIds[q.id] = true;
+    if (appState.mistakes[q.id] && !appState.mistakes[q.id].resolved) {
+      appState.mistakes[q.id].resolved = true;
+      if (key === 'mk') {
+        sendToGoogleSheets({ action: 'sync_mistakes', studentName: appState.studentName || 'Chưa nhập tên', className: appState.className, mistakes: [], resolvedIds: [q.id] });
+        showToast('🎉 Đã sửa đúng & cập nhật lên Google Sheets!');
+      }
+    }
+  } else {
+    const m = recordMistake(q, res.userStr, res.correctStr);
+    if (key === 'mk') sendToGoogleSheets({ action: 'sync_mistakes', studentName: appState.studentName || 'Chưa nhập tên', className: appState.className, mistakes: [m], resolvedIds: [] });
+  }
+  saveState();
+  renderRunner(key);
+  if (r.aiBoxId && Object.keys(r.checked).length === r.list.length) runnerFinishAndSync(key);
+}
+
+function runnerFinishAndSync(key) {
+  const r = runners[key], total = r.list.length;
+  if (!total) return;
+  let correct = 0; const wrongList = [], resolvedIds = [];
+  r.list.forEach(q => {
+    const st = r.checked[q.id];
+    if (st && st.ok) { correct++; if (appState.mistakes[q.id] && appState.mistakes[q.id].resolved) resolvedIds.push(q.id); }
+    else if (st && !st.ok && appState.mistakes[q.id]) wrongList.push(appState.mistakes[q.id]);
+  });
+  const score = Number(((correct / total) * 10).toFixed(2));
+  showAiFeedback(r.aiBoxId, r.actType, r.label, score, correct, total, wrongList, resolvedIds);
+}
+
+function initQuickQuiz() {
+  const l = LESSONS.find(x => x.id === currentTheoryId);
+  const pool = PRACTICE_BANK.filter(q => q.lesson === currentTheoryId && (q.type === 'mcq' || q.type === 'tf'));
+  runners.qq.list = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+  runners.qq.idx = 0; runners.qq.answers = {}; runners.qq.checked = {};
+  runners.qq.label = `${l.short} (Kiểm tra nhanh 6 câu)`;
+  const desc = document.getElementById('qqHeaderDesc');
+  if (desc) desc.textContent = `Kiểm tra nhanh 6 câu mức Biết & Hiểu của ${l.title}:`;
+  document.getElementById('quickQuizAiBox').classList.remove('show');
+  renderRunner('qq');
+}
+
+/* ============================================================================
+ * TAB 2: LUYỆN TẬP 120 CÂU + SINH THÊM 5 CÂU MỚI
+ * ============================================================================ */
+let currentPracticeLesson = 'b12';
+let currentPracticeTopic = 'all';
+let currentPracticeLevel = 'all';
+
+function initPractice() {
+  document.getElementById('practiceLessonChips').innerHTML = LESSONS.map(l =>
+    `<button type="button" class="chip ${l.id === currentPracticeLesson ? 'active' : ''}" onclick="selectPracticeLesson('${l.id}')">${l.short} (30 câu)</button>`
+  ).join('');
+  renderPracticeTopicChips();
+  loadPracticeRunner();
+}
+function selectPracticeLesson(id) { currentPracticeLesson = id; currentPracticeTopic = 'all'; initPractice(); }
+function renderPracticeTopicChips() {
+  const lessonQs = PRACTICE_BANK.filter(q => q.lesson === currentPracticeLesson);
+  const topics = [...new Set(lessonQs.map(q => q.topic))];
+  document.getElementById('practiceTopicChips').innerHTML =
+    `<button type="button" class="chip chip-teal ${currentPracticeTopic === 'all' ? 'active' : ''}" onclick="selectPracticeTopic('all')">Tất cả dạng (${lessonQs.length})</button>` +
+    topics.map(tp => {
+      const cnt = lessonQs.filter(q => q.topic === tp).length;
+      return `<button type="button" class="chip chip-teal ${currentPracticeTopic === tp ? 'active' : ''}" onclick="selectPracticeTopic('${tp.replace(/'/g, "\\'")}')">${tp} (${cnt})</button>`;
+    }).join('');
+}
+function selectPracticeTopic(tp) { currentPracticeTopic = tp; renderPracticeTopicChips(); loadPracticeRunner(); }
+function setPracticeLevel(lvl, btn) {
+  currentPracticeLevel = lvl;
+  document.querySelectorAll('#practiceLevelChips .chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  loadPracticeRunner();
+}
+function loadPracticeRunner() {
+  const l = LESSONS.find(x => x.id === currentPracticeLesson);
+  runners.pr.list = PRACTICE_BANK.filter(q =>
+    q.lesson === currentPracticeLesson &&
+    (currentPracticeTopic === 'all' || q.topic === currentPracticeTopic) &&
+    (currentPracticeLevel === 'all' || q.level === currentPracticeLevel)
+  );
+  runners.pr.idx = 0; runners.pr.answers = {}; runners.pr.checked = {};
+  runners.pr.label = l.short + (currentPracticeTopic !== 'all' ? ` - ${currentPracticeTopic}` : ' (Tổng hợp)');
+  document.getElementById('practiceAiBox').classList.remove('show');
+  renderRunner('pr');
+}
+function generateExtraPracticeBatch() {
+  const l = LESSONS.find(x => x.id === currentPracticeLesson);
+  const used = new Set();
+  const levels = currentPracticeLevel === 'all' ? ['Biết', 'Biết', 'Hiểu', 'Hiểu', 'Vận dụng'] : Array(5).fill(currentPracticeLevel);
+  const fresh = levels.map((lv, i) => genUniqueDynamic(currentPracticeLesson, lv, used, `pr_${Date.now()}_${i}`));
+  fresh.forEach(q => { if (q.sig) appState.seenSigs.push(q.sig); });
+  saveState();
+  runners.pr.list = fresh; runners.pr.idx = 0; runners.pr.answers = {}; runners.pr.checked = {};
+  runners.pr.label = `${l.short} - Bộ 5 câu sinh mới`;
+  document.getElementById('practiceAiBox').classList.remove('show');
+  renderRunner('pr');
+  showToast(`🎲 Đã sinh 5 câu mới không trùng lặp cho ${l.short}!`);
+}
+function resetPracticeCurrent() { loadPracticeRunner(); showToast('🔄 Đã làm mới bộ bài tập!'); }
+
+function initMistakeRunner() {
+  const unresolved = Object.values(appState.mistakes).filter(m => !m.resolved);
+  const banner = document.getElementById('mistakeSummaryBanner');
+  if (!unresolved.length) {
+    banner.innerHTML = `<div class="formula-box" style="background:var(--green-100);border-left-color:var(--green-600);"><h4>🎉 Tuyệt vời! Em hiện không có câu sai nào tồn đọng.</h4><p>Hãy tiếp tục luyện bài mới hoặc vào Phòng thi thử để giữ phong độ nhé!</p></div>`;
+    runners.mk.list = []; renderRunner('mk'); return;
+  }
+  const counts = {};
+  unresolved.forEach(m => { counts[m.topic] = (counts[m.topic] || 0) + 1; });
+  const topTopics = Object.entries(counts).sort((a,b) => b[1] - a[1]).map(([k,v]) => `${k} (${v})`).join(', ');
+  banner.innerHTML = `<div class="warn-box" style="margin-bottom:14px;"><h4>📌 Em đang có ${unresolved.length} câu cần ôn lại</h4><p><strong>Dạng bài hay nhầm:</strong> ${topTopics}</p></div>`;
+  runners.mk.list = unresolved.map(m => m.qObj);
+  runners.mk.idx = 0; runners.mk.answers = {}; runners.mk.checked = {};
+  renderRunner('mk');
+}
+function syncMistakesNow() {
+  const all = Object.values(appState.mistakes);
+  sendToGoogleSheets({
+    action: 'sync_mistakes', studentName: appState.studentName || 'Chưa nhập tên', className: appState.className,
+    mistakes: all.filter(m => !m.resolved), resolvedIds: all.filter(m => m.resolved).map(m => m.id)
+  });
+  showToast('☁️ Đã gửi yêu cầu đồng bộ Sổ tay lỗi sai về Google Sheets!');
+}
+
+/* ============================================================================
+ * TAB 4: TỰ SINH ĐỀ THI THỬ (THEO 1 BÀI HOẶC KẾT HỢP NHIỀU BÀI)
+ * ============================================================================ */
+let examScopeMode = 'single';
+let examSingleLesson = 'b15';
+let examComboSet = new Set(['b12', 'b13', 'b15', 'b16']);
+
+function initExamBuilder() {
+  document.getElementById('examSingleChips').innerHTML = LESSONS.map(l =>
+    `<button type="button" class="chip ${l.id === examSingleLesson ? 'active' : ''}" onclick="selectExamSingle('${l.id}')">${l.short}</button>`
+  ).join('');
+  document.getElementById('examComboChecks').innerHTML = LESSONS.map(l => {
+    const chk = examComboSet.has(l.id);
+    return `<label class="lesson-check-item ${chk ? 'checked' : ''}" onclick="toggleExamCombo('${l.id}')">${chk ? '☑️' : '⬜'} ${l.short}</label>`;
+  }).join('');
+}
+function setExamScopeMode(mode) {
+  examScopeMode = mode;
+  document.getElementById('modeSingleBtn').classList.toggle('active', mode === 'single');
+  document.getElementById('modeComboBtn').classList.toggle('active', mode === 'combo');
+  document.getElementById('examSingleLessonWrap').style.display = mode === 'single' ? 'block' : 'none';
+  document.getElementById('examComboLessonWrap').style.display = mode === 'combo' ? 'block' : 'none';
+}
+function selectExamSingle(id) { examSingleLesson = id; initExamBuilder(); }
+function toggleExamCombo(id) { if (examComboSet.has(id)) examComboSet.delete(id); else examComboSet.add(id); initExamBuilder(); }
+function selectExamPreset(p) {
+  if (p === 'c4') examComboSet = new Set(['b12', 'b13']);
+  else if (p === 'c5') examComboSet = new Set(['b15', 'b16']);
+  else examComboSet = new Set(['b12', 'b13', 'b15', 'b16']);
+  initExamBuilder();
+}
+
+let examQuestions = [], examAnswers = {}, examTimerId = null, examSecondsLeft = 0, examStartTime = 0, examModeName = '', examCode = '', examSubmitted = false;
+
+function startCustomExam() {
+  if (!appState.studentName) { openProfileModal(); showToast('⚠️ Em nhập Họ tên và Lớp trước khi vào phòng thi nhé!'); return; }
+  const selectedLessons = examScopeMode === 'single' ? [examSingleLesson] : [...examComboSet];
+  if (!selectedLessons.length) { showToast('⚠️ Hãy chọn ít nhất 1 bài để sinh đề!'); return; }
+
+  const [countStr, minStr] = document.getElementById('examCountSelect').value.split('|');
+  const totalQ = parseInt(countStr, 10), mins = parseInt(minStr, 10);
+  const diff = document.getElementById('examDiffSelect').value;
+
+  let nBiet, nHieu, nVD;
+  if (diff === 'basic') { nBiet = totalQ; nHieu = 0; nVD = 0; }
+  else if (diff === 'balanced') { nBiet = Math.round(totalQ * 0.45); nHieu = Math.round(totalQ * 0.30); nVD = totalQ - nBiet - nHieu; }
+  else { nBiet = Math.round(totalQ * 0.3); nHieu = Math.round(totalQ * 0.4); nVD = totalQ - nBiet - nHieu; }
+
+  const levelPlan = [...Array(nBiet).fill('Biết'), ...Array(nHieu).fill('Hiểu'), ...Array(nVD).fill('Vận dụng')];
+  const usedSigs = new Set(), usedIds = new Set(), chosen = [];
+  const staticPool = PRACTICE_BANK.filter(q => selectedLessons.includes(q.lesson)).sort(() => Math.random() - 0.5);
+
+  levelPlan.forEach((lv, idx) => {
+    const lessonId = selectedLessons[idx % selectedLessons.length];
+    const useDynamic = (lv !== 'Biết' && Math.random() < 0.4);
+    let pickedQ = null;
+    if (!useDynamic) {
+      pickedQ = staticPool.find(q => q.lesson === lessonId && q.level === lv && !usedIds.has(q.id) && !appState.seenSigs.includes(q.id))
+        || staticPool.find(q => q.lesson === lessonId && q.level === lv && !usedIds.has(q.id));
+    }
+    if (pickedQ) {
+      usedIds.add(pickedQ.id);
+      appState.seenSigs.push(pickedQ.id);
+      if (pickedQ.type === 'mcq') {
+        const pairs = pickedQ.opts.map((t, i) => ({ t, isAns: i === pickedQ.ans })).sort(() => Math.random() - 0.5);
+        pickedQ = { ...pickedQ, opts: pairs.map(p => p.t), ans: pairs.findIndex(p => p.isAns) };
+      }
+      chosen.push(pickedQ);
+    } else {
+      const dq = genUniqueDynamic(lessonId, lv, usedSigs, `ex_${Date.now()}_${idx}`);
+      appState.seenSigs.push(dq.sig);
+      chosen.push(dq);
+    }
+  });
+  saveState();
+
+  const scopeTitle = selectedLessons.length === 4 ? 'Kết hợp Chương 4 & 5'
+    : (selectedLessons.length === 1 ? LESSONS.find(l => l.id === selectedLessons[0]).title
+      : 'Kết hợp ' + selectedLessons.map(id => LESSONS.find(l => l.id === id).short).join(', '));
+
+  examQuestions = chosen; examAnswers = {}; examSubmitted = false;
+  examCode = 'H12-' + randInt(100, 999); examStartTime = Date.now(); examSecondsLeft = mins * 60;
+  examModeName = `${scopeTitle} (${totalQ} câu – ${mins}p)`;
+
+  document.getElementById('examAiBox').classList.remove('show');
+  document.getElementById('btnSubmitExam').disabled = false;
+  document.getElementById('examSetupCard').style.display = 'none';
+  document.getElementById('examActiveArea').style.display = 'block';
+  document.getElementById('examTitleLabel').textContent = examModeName;
+  document.getElementById('examCodeBadge').textContent = 'Mã đề: ' + examCode;
+  document.getElementById('examQuestionsContainer').innerHTML = examQuestions.map((q, idx) => renderExamQuestionHTML(q, idx)).join('');
+  document.getElementById('examNavGrid').innerHTML = examQuestions.map((q, i) =>
+    `<button type="button" class="q-nav-btn" id="nav-ex-${q.id}" onclick="document.getElementById('qcard-ex-${q.id}').scrollIntoView({behavior:'smooth',block:'center'})">${i + 1}</button>`
+  ).join('');
+
+  clearInterval(examTimerId);
+  const tick = () => {
+    const m = String(Math.floor(Math.max(0, examSecondsLeft) / 60)).padStart(2, '0');
+    const s = String(Math.max(0, examSecondsLeft) % 60).padStart(2, '0');
+    document.getElementById('examTimer').textContent = `${m}:${s}`;
+  };
+  tick();
+  examTimerId = setInterval(() => { examSecondsLeft--; tick(); if (examSecondsLeft <= 0) { clearInterval(examTimerId); submitExam(); } }, 1000);
+}
+
+function renderExamQuestionHTML(q, idx) {
+  const lvlClass = q.level === 'Biết' ? 'lvl-cb' : (q.level === 'Hiểu' ? 'lvl-kha' : 'lvl-nc');
+  let body = '';
+  if (q.type === 'mcq') {
+    const letters = ['A', 'B', 'C', 'D'];
+    body = `<div class="options-list">${q.opts.map((opt, oi) => `<button type="button" class="opt-item" id="opt-ex-${q.id}-${oi}" onclick="examSelectMcq('${q.id}',${oi})"><strong>${letters[oi]}.</strong> <span>${opt}</span></button>`).join('')}</div>`;
+  } else if (q.type === 'tf') {
+    const abcd = ['a)', 'b)', 'c)', 'd)'];
+    body = q.stmts.map((st, si) => `<div class="tf-row" id="tfrow-ex-${q.id}-${si}"><span><strong>${abcd[si]}</strong> ${st.text}<span id="tfbadge-ex-${q.id}-${si}"></span></span>
+      <div class="tf-btns">
+        <button type="button" class="tf-btn" id="tf-ex-${q.id}-${si}-T" onclick="examSelectTf('${q.id}',${si},true)">Đúng</button>
+        <button type="button" class="tf-btn" id="tf-ex-${q.id}-${si}-F" onclick="examSelectTf('${q.id}',${si},false)">Sai</button>
+      </div></div>`).join('');
+  } else {
+    body = `<input type="text" class="text-input" placeholder="Nhập đáp số..." oninput="examInputShort('${q.id}',this.value)" style="min-width:200px;">`;
+  }
+  return `<div class="q-card" id="qcard-ex-${q.id}">
+    <div class="q-meta"><span class="tag-lvl ${lvlClass}">Mức độ: ${q.level}</span><span class="tag-topic">${q.lessonName} • ${q.topic}</span>${q.dynamic ? '<span class="tag-dyn">✨ Sinh mới</span>' : ''}</div>
+    <div class="q-text">Câu ${idx + 1}. ${q.q}</div>${body}
+    <div class="instant-fb" id="exp-ex-${q.id}"><strong>📖 Lời giải:</strong> ${q.exp}</div>
+  </div>`;
+}
+
+function examSelectMcq(qid, oi) {
+  if (examSubmitted) return;
+  examAnswers[qid] = oi;
+  for (let i = 0; i < 4; i++) { const el = document.getElementById(`opt-ex-${qid}-${i}`); if (el) el.classList.toggle('selected', i === oi); }
+  const nav = document.getElementById('nav-ex-' + qid); if (nav) nav.classList.add('done');
+}
+function examSelectTf(qid, si, val) {
+  if (examSubmitted) return;
+  if (!examAnswers[qid]) examAnswers[qid] = {};
+  examAnswers[qid][si] = val;
+  document.getElementById(`tf-ex-${qid}-${si}-T`).classList.toggle('active-t', val === true);
+  document.getElementById(`tf-ex-${qid}-${si}-F`).classList.toggle('active-f', val === false);
+  const nav = document.getElementById('nav-ex-' + qid); if (nav) nav.classList.add('done');
+}
+function examInputShort(qid, val) {
+  if (examSubmitted) return;
+  examAnswers[qid] = val;
+  const nav = document.getElementById('nav-ex-' + qid); if (nav) nav.classList.add('done');
+}
+
+function submitExam() {
+  if (examSubmitted) return;
+  examSubmitted = true; clearInterval(examTimerId);
+  document.getElementById('btnSubmitExam').disabled = true;
+  let correct = 0; const wrongList = [];
+  examQuestions.forEach(q => {
+    const res = checkOneQuestion(q, examAnswers[q.id]);
+    const card = document.getElementById(`qcard-ex-${q.id}`);
+    const exp = document.getElementById(`exp-ex-${q.id}`);
+    const nav = document.getElementById(`nav-ex-${q.id}`);
+    if (q.type === 'tf') {
+      const uObj = examAnswers[q.id] || {};
+      q.stmts.forEach((st, si) => {
+        const row = document.getElementById(`tfrow-ex-${q.id}-${si}`);
+        const bdg = document.getElementById(`tfbadge-ex-${q.id}-${si}`);
+        const okSub = (uObj[si] === st.ans);
+        if (row) row.classList.add(okSub ? 'tf-row-right' : 'tf-row-wrong');
+        if (bdg) bdg.innerHTML = okSub
+          ? `<span class="tf-status-badge tf-badge-ok">✓ Đúng</span>`
+          : `<span class="tf-status-badge tf-badge-bad">✗ Sai (Đáp án: ${st.ans ? 'Đúng' : 'Sai'})</span>`;
+      });
+      exp.innerHTML = res.ok
+        ? '<strong>🎉 Chính xác cả 4 ý!</strong>'
+        : `<strong>📖 Lời giải chi tiết (chỉ các ý sai):</strong>${buildTfWrongOnlyExplain(q, examAnswers[q.id])}`;
+    }
+    exp.classList.add('show', res.ok ? 'fb-ok' : 'fb-bad');
+    if (res.ok) { correct++; card.classList.add('correct'); if (nav) { nav.classList.remove('done'); nav.classList.add('ok'); } }
+    else { card.classList.add('wrong'); if (nav) { nav.classList.remove('done'); nav.classList.add('bad'); } wrongList.push(recordMistake(q, res.userStr, res.correctStr)); }
+  });
+  const durationSec = Math.round((Date.now() - examStartTime) / 1000);
+  const score = Number(((correct / examQuestions.length) * 10).toFixed(2));
+  appState.examHistory.unshift({ date: new Date().toLocaleString('vi-VN'), mode: examModeName, code: examCode, score, correct, total: examQuestions.length, durationSec });
+  saveState(); renderExamHistory();
+  showAiFeedback('examAiBox', 'Thi thử tự sinh', examModeName, score, correct, examQuestions.length, wrongList, [], examCode, durationSec);
+}
+
+function exitExam() { clearInterval(examTimerId); document.getElementById('examActiveArea').style.display = 'none'; document.getElementById('examSetupCard').style.display = 'block'; }
+function renderExamHistory() {
+  const box = document.getElementById('examHistoryBox');
+  if (!appState.examHistory.length) { box.innerHTML = '<p style="color:var(--slate-500);font-size:0.9rem;">Chưa có lịch sử thi thử. Em chọn bài và sinh ngay 1 đề nhé!</p>'; return; }
+  box.innerHTML = `<table><thead><tr><th>Thời gian</th><th>Phạm vi đề</th><th>Mã đề</th><th>Đúng</th><th>Điểm</th></tr></thead><tbody>
+    ${appState.examHistory.slice(0, 15).map(h => `<tr><td>${h.date}</td><td>${h.mode}</td><td><strong>${h.code}</strong></td><td>${h.correct}/${h.total}</td>
+      <td><strong style="color:${h.score>=8?'var(--green-600)':(h.score>=5?'var(--amber-600)':'var(--rose-500)')}">${Number(h.score).toFixed(2)}</strong></td></tr>`).join('')}
+  </tbody></table>`;
+}
+function clearExamHistory() { appState.examHistory = []; saveState(); renderExamHistory(); showToast('🗑️ Đã xóa lịch sử luyện đề.'); }
+
+/* ============================================================================
+ * TRỢ LÝ AI NHẬN XÉT (CÁCH A – ĐỘNG VIÊN HS NỀN TẢNG/YẾU) & ĐỒNG BỘ SHEETS
+ * ============================================================================ */
+function buildOfflineAiFeedback(score, correct, total, wrongList) {
+  const tc = {};
+  wrongList.forEach(m => { tc[m.topic] = (tc[m.topic] || 0) + 1; });
+  const weakTopics = Object.entries(tc).sort((a,b) => b[1] - a[1]).map(([k,v]) => `${k} (${v} câu)`);
+  const stu = appState.studentName ? appState.studentName : 'em';
+  let praise = '';
+  if (score >= 8.5) praise = `🌟 Xuất sắc quá ${stu}! Em đã nắm rất vững kiến thức Hóa 12 phần này, giữ vững phong độ nhé!`;
+  else if (score >= 6.5) praise = `👍 Khá tốt rồi ${stu}! Em đã làm chủ được phần nền tảng, chỉ cần sửa thêm vài lỗi nhỏ nữa là lên 8–9 điểm.`;
+  else if (score >= 5) praise = `💪 Cố lên ${stu}! Em đã đạt mức trung bình. Hãy xem kỹ lại các câu bôi đỏ để không mất điểm oan ở câu nhận biết nhé!`;
+  else praise = `💛 Đừng nản lòng nhé ${stu}! Cô Uyên và trợ lý AI luôn đồng hành cùng em. Em hãy mở lại mục "Lưu ý hay sai" ở Tab 1, sau đó làm lại các câu mức Biết trước để lấy lại tự tin nhé!`;
+
+  let advice = weakTopics.length
+    ? `\n🎯 Dạng bài cần ôn ngay: ${weakTopics.join(', ')}.\n🔁 Toàn bộ ${wrongList.length} câu sai đã lưu vào Tab "3. Luyện lại câu sai" để em sửa đến khi xanh hết!`
+    : '\n✅ Không có lỗi sai nào! Em sẵn sàng chuyển sang bài tiếp theo hoặc thử sức ở Phòng thi thử.';
+  return { text: `Điểm số: ${score.toFixed(2)} / 10 (${correct}/${total} câu đúng).\n${praise}${advice}`, weakTopicsText: weakTopics.length ? weakTopics.join(', ') : 'Không có' };
+}
+
+async function showAiFeedback(boxId, activityType, lessonOrMode, score, correct, total, wrongList, resolvedIds, code, durationSec) {
+  const box = document.getElementById(boxId);
+  const offline = buildOfflineAiFeedback(score, correct, total, wrongList);
+  box.innerHTML = `
+    <div class="ai-header"><span class="ai-title">🤖 Nhận xét & Tư vấn từ Trợ lý AI</span><span class="pill" style="background:var(--teal-100);color:var(--teal-900);border:none;">Điểm: ${score.toFixed(2)} / 10</span></div>
+    <div class="ai-body" id="${boxId}-text">${offline.text}</div>
+    <div style="margin-top:8px;font-size:0.82rem;color:var(--slate-500);" id="${boxId}-sync">☁️ Đang đồng bộ kết quả về Google Sheets...</div>`;
+  box.classList.add('show');
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  let finalFeedback = offline.text;
+  if (appState.geminiKey && appState.geminiKey.trim().startsWith('AIza')) {
+    try {
+      const prompt = `Bạn là trợ giảng môn Hóa 12 của cô Trần Anh Tú Uyên (THPT Số 2 Quang Trung). Học sinh ${appState.studentName || 'lớp 12'} (lớp ${appState.className}) vừa làm "${activityType} - ${lessonOrMode}" đạt ${score}/10 (${correct}/${total} câu đúng). Dạng bài sai: ${offline.weakTopicsText}. Hãy viết 3-4 câu nhận xét ấm áp, động viên tích cực (đặc biệt khích lệ nếu điểm thấp) và cho 1 mẹo ngắn gọn chuẩn CT GDPT 2018.`;
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(appState.geminiKey.trim())}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      if (resp.ok) {
+        const j = await resp.json();
+        const aiText = j?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (aiText) {
+          finalFeedback = aiText.trim();
+          document.getElementById(`${boxId}-text`).textContent = `Điểm: ${score.toFixed(2)}/10 (${correct}/${total} câu đúng)\n\n${finalFeedback}`;
+        }
+      }
+    } catch (e) {}
+  }
+
+  const okSync = await sendToGoogleSheets({
+    action: 'submit_activity',
+    studentName: appState.studentName || 'Chưa nhập tên',
+    className: appState.className || 'Chưa chọn lớp',
+    courseTitle: COURSE_TITLE,
+    activityType, lessonOrMode, examCode: code || '-',
+    score, correct, total, durationSec: durationSec || 0,
+    weakTopicsText: offline.weakTopicsText, aiFeedback: finalFeedback,
+    mistakes: wrongList, resolvedIds: resolvedIds || []
+  });
+  const syncEl = document.getElementById(`${boxId}-sync`);
+  if (syncEl) syncEl.textContent = okSync
+    ? `✅ Đã đồng bộ kết quả lớp ${appState.className} về Google Sheets của cô Uyên!`
+    : '💾 Đã lưu trên máy (chưa gắn URL Apps Script trong mục Cài đặt hoặc đang offline).';
+}
+
+async function sendToGoogleSheets(payload) {
+  const url = (appState.scriptUrl || '').trim();
+  if (!url || !url.startsWith('https://script.google.com/')) return false;
+  try {
+    await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    return true;
+  } catch (e) { return false; }
+}
+
+/* ============================================================================
+ * MODAL CÀI ĐẶT & KHỞI TẠO
+ * ============================================================================ */
+function openSettings() {
+  document.getElementById('inputScriptUrl').value = appState.scriptUrl || DEFAULT_APPS_SCRIPT_URL;
+  document.getElementById('inputGeminiKey').value = appState.geminiKey || '';
+  document.getElementById('settingsModal').classList.add('show');
+}
+function closeSettings() { document.getElementById('settingsModal').classList.remove('show'); }
+function saveSettings() {
+  appState.scriptUrl = document.getElementById('inputScriptUrl').value.trim();
+  appState.geminiKey = document.getElementById('inputGeminiKey').value.trim();
+  saveState(); closeSettings(); showToast('💾 Đã lưu cài đặt AI & Google Sheets!');
+}
+async function testSyncConnection() {
+  const url = document.getElementById('inputScriptUrl').value.trim();
+  if (!url) { showToast('⚠️ Hãy dán URL Web App từ Code.gs trước!'); return; }
+  appState.scriptUrl = url; saveState();
+  const ok = await sendToGoogleSheets({
+    action: 'submit_activity',
+    studentName: appState.studentName || 'Học sinh Test',
+    className: appState.className || '12A6',
+    courseTitle: COURSE_TITLE,
+    activityType: 'Kiểm tra kết nối', lessonOrMode: 'Test đồng bộ Hóa 12',
+    score: 10, correct: 1, total: 1, weakTopicsText: 'Không có', aiFeedback: 'Kết nối Google Sheets thành công!'
+  });
+  showToast(ok ? '✅ Đã gửi test thành công! Cô kiểm tra sheet KetQua_LuyenTap nhé.' : '❌ Không gửi được, kiểm tra lại URL.');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  updateStudentBadge();
+  initTheory();
+  initPractice();
+  initExamBuilder();
+  updateDashboardStats();
+  renderExamHistory();
+  if (!appState.studentName) openProfileModal();
+
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('tab-theory').classList.contains('active') && currentTheorySubTab === 'flashcard' && document.activeElement.tagName !== 'INPUT') {
+      if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+      if (e.code === 'ArrowRight') nextFlashcard();
+      if (e.code === 'ArrowLeft') prevFlashcard();
+    }
+  });
+});
+</script>
+</body>
+</html>
